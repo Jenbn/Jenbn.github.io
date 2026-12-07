@@ -33,12 +33,50 @@ The supporting workbook models a fictional team, **Team Aqueduct**, using synthe
 
 ## Flow Metrics at a Glance
 
-| Metric | What it tells us | How I used it |
-| --- | --- | --- |
-| **Sprint delivery & spillovers** | How planned, completed and changed scope compare; how often work carries into another sprint | Spotted a pattern of overcommitment and supported more realistic planning |
-| **Throughput** | Number of work items completed in a given period, irrespective of story points | Used previous sprints and PIs as a historical reference for future planning |
-| **Time in status** | Where items spend time, including waiting and handoffs | Identified queues around QA and sign-off |
-| **Cycle time** | How long work takes from a defined starting status until completion | Investigated outliers and recurring external dependencies |
+<p class="table-scroll-hint" id="flow-metrics-hint" hidden>
+  ↔ Scroll horizontally to view all columns.
+</p>
+
+<div class="table-scroll"
+     role="region"
+     aria-label="Flow metrics overview"
+     aria-describedby="flow-metrics-hint">
+
+  <table>
+    <caption>How each flow metric informed our delivery and planning discussions</caption>
+
+    <thead>
+      <tr>
+        <th scope="col">Metric</th>
+        <th scope="col">What it tells us</th>
+        <th scope="col">How I used it</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <th scope="row">Sprint delivery &amp; spillovers</th>
+        <td>How planned, completed and changed scope compare; how often work carries into another sprint.</td>
+        <td>Spotted a pattern of overcommitment and supported more realistic planning.</td>
+      </tr>
+      <tr>
+        <th scope="row">Throughput</th>
+        <td>Number of work items completed in a given period, irrespective of story points.</td>
+        <td>Used previous sprints and PIs as a historical reference for future planning.</td>
+      </tr>
+      <tr>
+        <th scope="row">Time in status</th>
+        <td>Where items spend time, including waiting and handoffs.</td>
+        <td>Identified queues around QA and sign-off.</td>
+      </tr>
+      <tr>
+        <th scope="row">Cycle time</th>
+        <td>How long work takes from a defined starting status until completion.</td>
+        <td>Investigated outliers and recurring external dependencies.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 *The charts and detailed breakdowns are in the workbook tabs `Sprint_Delivery`, `Throughput`, `Time_In_Status`, `Time_Per_Work_Item` and `Cycle_Time`, along with their comparison tabs.*
 
@@ -91,12 +129,49 @@ My synthetic workbook contains **four PIs of six two-week sprints**. Sprints **1
 
 **Question:** How many items could be completed in one six-sprint PI?
 
-| Estimated chance of delivering *at least* | Completed items | Share in saved simulation |
-| --- | ---: | ---: |
-| 50% | 54 | 51.4% |
-| 70% | 52 | 72.1% |
-| 85% | 50 | 87.5% |
-| 95% | 47 | 96.3% |
+<p class="table-scroll-hint" id="how-many-forecast-hint" hidden>
+  ↔ Scroll horizontally to view all columns.
+</p>
+
+<div class="table-scroll"
+     role="region"
+     aria-label="How many forecast results"
+     aria-describedby="how-many-forecast-hint">
+
+  <table>
+
+    <thead>
+      <tr>
+        <th scope="col">Target probability</th>
+        <th scope="col">Minimum completed items</th>
+        <th scope="col">Observed simulation frequency</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <th scope="row">50%</th>
+        <td>54</td>
+        <td>51.4%</td>
+      </tr>
+      <tr>
+        <th scope="row">70%</th>
+        <td>52</td>
+        <td>72.1%</td>
+      </tr>
+      <tr>
+        <th scope="row">85%</th>
+        <td>50</td>
+        <td>87.5%</td>
+      </tr>
+      <tr>
+        <th scope="row">95%</th>
+        <td>47</td>
+        <td>96.3%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 **How I interpret it:** In the saved simulation, delivering at least **50 items** occurred in **87.5%** of runs, whereas delivering at least **54** occurred in **51.4%**. This gives a PO different scope options to discuss, each with a different level of uncertainty.
 
@@ -111,13 +186,48 @@ My synthetic workbook contains **four PIs of six two-week sprints**. Sprints **1
 
 **Question:** How many sprints might be needed to complete **60 items**?
 
-| Completion by the end of | Share of simulated runs |
-| --- | ---: |
-| Sprint 5 | 0.6% |
-| Sprint 6 — one PI | 2.9% |
-| Sprint 7 | 85.1% |
-| Sprint 8 | 99.9% |
-| Sprint 9 | 100% |
+<p class="table-scroll-hint" id="when-forecast-hint" hidden>
+  ↔ Scroll horizontally to view all columns.
+</p>
+
+<div class="table-scroll"
+     role="region"
+     aria-label="When forecast results"
+     aria-describedby="when-forecast-hint">
+  
+  <table>
+
+    <thead>
+      <tr>
+        <th scope="col">Completion deadline</th>
+        <th scope="col">Simulated completion probability</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <th scope="row">End of Sprint 5</th>
+        <td>0.6%</td>
+      </tr>
+      <tr>
+        <th scope="row">End of Sprint 6 — one PI</th>
+        <td>2.9%</td>
+      </tr>
+      <tr>
+        <th scope="row">End of Sprint 7</th>
+        <td>85.1%</td>
+      </tr>
+      <tr>
+        <th scope="row">End of Sprint 8</th>
+        <td>99.9%</td>
+      </tr>
+      <tr>
+        <th scope="row">End of Sprint 9</th>
+        <td>100%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 **How I interpret it:** Finishing all 60 items within one PI was unlikely under this model. **Seven sprints** offered about an **85% simulated chance**, while **eight** provided more contingency. The 100% shown at Sprint 9 describes these sampled outcomes—it is **not a guarantee** for a real project.
 

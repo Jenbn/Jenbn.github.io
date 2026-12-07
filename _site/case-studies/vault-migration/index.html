@@ -13,12 +13,35 @@
 
   <header class="site-header">
     <div class="container nav">
-      <nav aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/case-studies/">Case Studies</a>
-        <a href="/ideas-and-insights/">Ideas &amp; Insights</a>
-        <a href="/about/">About Me</a>
-      </nav>
+      
+<nav aria-label="Main navigation">
+
+  <a href="/"
+     >
+    Home
+  </a>
+
+  <a href="/case-studies/"
+     
+       class="nav-active"
+     
+     >
+    Case Studies
+  </a>
+
+  <a href="/ideas-and-insights/"
+     
+     >
+    Ideas &amp; Insights
+  </a>
+
+  <a href="/about/"
+     >
+    About Me
+  </a>
+
+</nav>
+
     </div>
   </header>
 
@@ -79,28 +102,40 @@
 
 <p>The research revealed distinct usage patterns across the seven stakeholder groups:</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>User groups</th>
-      <th>Typical interaction with Vault</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Developers, Tech Leads and Architects</td>
-      <td>Primarily used the CLI to create, update and retrieve secrets for development and integration workflows.</td>
-    </tr>
-    <tr>
-      <td>Project Managers, Product Owners and Quality Analysts</td>
-      <td>Primarily used the UI for role-specific workflows, including accessing test credentials, reading secrets and, for some roles, maintaining shared test-user credentials.</td>
-    </tr>
-    <tr>
-      <td>Platform Team</td>
-      <td>Administered Vault, managed user onboarding and offboarding, maintained user-synchronisation workflows, updated access and denial policies, and supported the service’s operation and security.</td>
-    </tr>
-  </tbody>
-</table>
+<p class="table-scroll-hint" id="vault-users-hint" hidden="">
+  ↔ Scroll horizontally to view all columns.
+</p>
+
+<div class="table-scroll" role="region" aria-label="Vault user groups and interactions" aria-describedby="vault-users-hint">
+
+  <table>
+
+    <thead>
+      <tr>
+        <th scope="col">User groups</th>
+        <th scope="col">Typical interaction with Vault</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <th scope="row">Developers, Tech Leads and Architects</th>
+        <td>Primarily used the CLI to create, update and retrieve secrets for development and integration workflows.</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Project Managers, Product Owners and Quality Analysts</th>
+        <td>Primarily used the UI for role-specific workflows, including accessing test credentials, reading secrets and, for some roles, maintaining shared test-user credentials.</td>
+      </tr>
+    
+     <tr>
+        <th scope="row">Platform Team</th>
+        <td>Administered Vault, managed user onboarding and offboarding, maintained user-synchronisation workflows, updated access and denial policies, and supported the service's operation and security.</td>
+      </tr>
+
+    </tbody>
+  </table>
+</div>
 
 <p>These differences highlighted the importance of considering both user-facing workflows and platform administration when planning the migration.</p>
 
@@ -108,42 +143,56 @@
 
 <p>The research revealed recurring challenges, differences in user workflows and aspects of Vault that users wanted to preserve.</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>Research theme</th>
-      <th>What we learned</th>
-      <th>Implication for migration planning</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Discoverability</strong></td>
-      <td>Users often needed to know the exact path to find a secret.</td>
-      <td>Consider how users could locate authorised secrets without memorising paths.</td>
-    </tr>
-    <tr>
-      <td><strong>Ownership and duplication</strong></td>
-      <td>Shared credentials were sometimes duplicated, causing inconsistent values and errors. Ownership wasn’t always clear.</td>
-      <td>Explore clearer ownership, naming conventions and management practices.</td>
-    </tr>
-    <tr>
-      <td><strong>Permissions and administration</strong></td>
-      <td>Some users were unaware of their existing permissions. Our Platform Team also relied on cumbersome custom processes for membership and policy management.</td>
-      <td>Improve permission awareness and investigate simpler administrative workflows.</td>
-    </tr>
-    <tr>
-      <td><strong>Developer workflows and integrations</strong></td>
-      <td>CLI users valued their existing workflows. Developers, Tech Leads and Architects also wanted better CI/CD integration.</td>
-      <td>Preserve important technical workflows and investigate integration requirements.</td>
-    </tr>
-    <tr>
-      <td><strong>Authentication and migration safety</strong></td>
-      <td>Many users wanted access without requiring a VPN. Concerns were also raised about migration errors and the need for a controlled transition.</td>
-      <td>Evaluate secure access options and plan a gradual migration with appropriate validation.</td>
-    </tr>
-  </tbody>
-</table>
+<p class="table-scroll-hint" id="vault-research-findings-hint" hidden="">
+  ↔ Scroll horizontally to view all columns.
+</p>
+
+<div class="table-scroll" role="region" aria-label="Vault research findings and migration implications" aria-describedby="vault-research-findings-hint">
+
+  <table>
+
+    <thead>
+      <tr>
+        <th scope="col">Research theme</th>
+        <th scope="col">What we learned</th>
+        <th scope="col">Implication for migration planning</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <th scope="row">Discoverability</th>
+        <td>Users often needed to know the exact path to find a secret.</td>
+        <td>Consider how users could locate authorised secrets without memorising paths.</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Ownership and duplication</th>
+        <td>Shared credentials were sometimes duplicated, causing inconsistent values and errors. Ownership wasn't always clear.</td>
+        <td>Explore clearer ownership, naming conventions and management practices.</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Permissions and administration</th>
+        <td>Some users were unaware of their existing permissions. Our Platform Team also relied on cumbersome custom processes for membership and policy management.</td>
+        <td>Improve permission awareness and investigate simpler administrative workflows.</td>
+      </tr>
+
+     <tr>
+        <th scope="row">Developer workflows and integrations</th>
+        <td>CLI users valued their existing workflows. Developers, Tech Leads and Architects also wanted better CI/CD integration.</td>
+        <td>Preserve important technical workflows and investigate integration requirements.</td>
+     </tr>
+
+     <tr>
+        <th scope="row">Authentication and migration safety</th>
+        <td>Many users wanted access without requiring a VPN. Concerns were also raised about migration errors and the need for a controlled transition.</td>
+        <td>Evaluate secure access options and plan a gradual migration with appropriate validation.</td>
+     </tr>
+      
+    </tbody>
+  </table>
+</div>
 
 <p>An important finding was that users generally found Vault straightforward once they had the necessary access and understood how to use it. The migration therefore needed to preserve useful existing experiences, not simply introduce new functionality.</p>
 
@@ -165,24 +214,36 @@
 
 <p>Together with the Tech Lead, Product Owner and Platform Owners, we agreed on an initial two-release approach, which we subsequently presented to the wider team for feedback.</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>Release</th>
-      <th>Focus</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Release 1 — MVP</strong></td>
-      <td>Enable core AWS SM workflows and onboard the Platform Team and two pilot stream-aligned teams with different technology stacks. Use dummy secrets to validate permissions, workflows and integration before wider adoption.</td>
-    </tr>
-    <tr>
-      <td><strong>Release 2</strong></td>
-      <td>Extend automation, support broader migration across teams and work towards retiring Vault.</td>
-    </tr>
-  </tbody>
-</table>
+<p class="table-scroll-hint" id="secrets-manager-release-hint" hidden="">
+  ↔ Scroll horizontally to view all columns.
+</p>
+
+<div class="table-scroll" role="region" aria-label="Secrets manager release strategy" aria-describedby="secrets-manager-release-hint">
+
+  <table>
+    <caption>Planned migration releases and their scope</caption>
+
+    <thead>
+      <tr>
+        <th scope="col">Release</th>
+        <th scope="col">Focus</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <th scope="row">Release 1 — MVP</th>
+        <td>Enable core AWS SM workflows and onboard the Platform Team and two pilot stream-aligned teams with different technology stacks. Use dummy secrets to validate permissions, workflows and integration before wider adoption.</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Release 2</th>
+        <td>Extend automation, support broader migration across teams and work towards retiring Vault.</td>
+      </tr>
+
+    </tbody>
+  </table>
+</div>
 
 <p>The objective was to validate the essential workflows with a small group of users before expanding the migration.</p>
 
@@ -194,32 +255,45 @@
 
 <p>The intended approach separated the management of secret structures from the management of their values:</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>Actor</th>
-      <th>Intended responsibility</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>CI/CD workflows</strong></td>
-      <td>Create and delete secret structures through predefined automation.</td>
-    </tr>
-    <tr>
-      <td><strong>Authorised users</strong></td>
-      <td>Add, read and update secret values through the AWS Management Console.</td>
-    </tr>
-    <tr>
-      <td><strong>Applications and services</strong></td>
-      <td>Retrieve authorised secrets during execution.</td>
-    </tr>
-    <tr>
-      <td><strong>Platform Team</strong></td>
-      <td>Maintain shared capabilities, access patterns and supporting workflows.</td>
-    </tr>
-  </tbody>
-</table>
+<p class="table-scroll-hint" id="secrets-management-responsibilities-hint" hidden="">
+  ↔ Scroll horizontally to view all columns.
+</p>
+
+<div class="table-scroll" role="region" aria-label="Planned secrets management responsibilities" aria-describedby="secrets-management-responsibilities-hint">
+
+  <table>
+    <caption>Intended responsibilities for managing secrets in AWS Secrets Manager</caption>
+
+    <thead>
+      <tr>
+        <th scope="col">Actor</th>
+        <th scope="col">Intended responsibility</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <th scope="row">CI/CD workflows</th>
+        <td>Create and delete secret structures through predefined automation.</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Authorised users</th>
+        <td>Add, read and update secret values through the AWS Management Console.</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Applications and services</th>
+        <td>Retrieve authorised secrets during execution.</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Platform Team</th>
+        <td>Maintain shared capabilities, access patterns and supporting workflows.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 <p>This approach aimed to standardise secret provisioning, clarify responsibilities and reduce the risk of exposing sensitive values through CI/CD pipelines.</p>
 
@@ -300,5 +374,8 @@
 
   </nav>
 </footer>
+
+<script src="/assets/js/table-scroll.js" defer></script>
+
 </body>
 </html>

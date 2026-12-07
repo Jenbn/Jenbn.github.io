@@ -13,12 +13,35 @@
 
   <header class="site-header">
     <div class="container nav">
-      <nav aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/case-studies/">Case Studies</a>
-        <a href="/ideas-and-insights/">Ideas &amp; Insights</a>
-        <a href="/about/">About Me</a>
-      </nav>
+      
+<nav aria-label="Main navigation">
+
+  <a href="/"
+     >
+    Home
+  </a>
+
+  <a href="/case-studies/"
+     
+       class="nav-active"
+     
+     >
+    Case Studies
+  </a>
+
+  <a href="/ideas-and-insights/"
+     
+     >
+    Ideas &amp; Insights
+  </a>
+
+  <a href="/about/"
+     >
+    About Me
+  </a>
+
+</nav>
+
     </div>
   </header>
 
@@ -51,37 +74,47 @@
 
 <h2 id="flow-metrics-at-a-glance">Flow Metrics at a Glance</h2>
 
-<table>
-  <thead>
-    <tr>
-      <th>Metric</th>
-      <th>What it tells us</th>
-      <th>How I used it</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>Sprint delivery &amp; spillovers</strong></td>
-      <td>How planned, completed and changed scope compare; how often work carries into another sprint</td>
-      <td>Spotted a pattern of overcommitment and supported more realistic planning</td>
-    </tr>
-    <tr>
-      <td><strong>Throughput</strong></td>
-      <td>Number of work items completed in a given period, irrespective of story points</td>
-      <td>Used previous sprints and PIs as a historical reference for future planning</td>
-    </tr>
-    <tr>
-      <td><strong>Time in status</strong></td>
-      <td>Where items spend time, including waiting and handoffs</td>
-      <td>Identified queues around QA and sign-off</td>
-    </tr>
-    <tr>
-      <td><strong>Cycle time</strong></td>
-      <td>How long work takes from a defined starting status until completion</td>
-      <td>Investigated outliers and recurring external dependencies</td>
-    </tr>
-  </tbody>
-</table>
+<p class="table-scroll-hint" id="flow-metrics-hint" hidden="">
+  ↔ Scroll horizontally to view all columns.
+</p>
+
+<div class="table-scroll" role="region" aria-label="Flow metrics overview" aria-describedby="flow-metrics-hint">
+
+  <table>
+    <caption>How each flow metric informed our delivery and planning discussions</caption>
+
+    <thead>
+      <tr>
+        <th scope="col">Metric</th>
+        <th scope="col">What it tells us</th>
+        <th scope="col">How I used it</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <th scope="row">Sprint delivery &amp; spillovers</th>
+        <td>How planned, completed and changed scope compare; how often work carries into another sprint.</td>
+        <td>Spotted a pattern of overcommitment and supported more realistic planning.</td>
+      </tr>
+      <tr>
+        <th scope="row">Throughput</th>
+        <td>Number of work items completed in a given period, irrespective of story points.</td>
+        <td>Used previous sprints and PIs as a historical reference for future planning.</td>
+      </tr>
+      <tr>
+        <th scope="row">Time in status</th>
+        <td>Where items spend time, including waiting and handoffs.</td>
+        <td>Identified queues around QA and sign-off.</td>
+      </tr>
+      <tr>
+        <th scope="row">Cycle time</th>
+        <td>How long work takes from a defined starting status until completion.</td>
+        <td>Investigated outliers and recurring external dependencies.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 <p><em>The charts and detailed breakdowns are in the workbook tabs <code class="language-plaintext highlighter-rouge">Sprint_Delivery</code>, <code class="language-plaintext highlighter-rouge">Throughput</code>, <code class="language-plaintext highlighter-rouge">Time_In_Status</code>, <code class="language-plaintext highlighter-rouge">Time_Per_Work_Item</code> and <code class="language-plaintext highlighter-rouge">Cycle_Time</code>, along with their comparison tabs.</em></p>
 
@@ -136,37 +169,46 @@
 
 <p><strong>Question:</strong> How many items could be completed in one six-sprint PI?</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>Estimated chance of delivering <em>at least</em></th>
-      <th style="text-align: right">Completed items</th>
-      <th style="text-align: right">Share in saved simulation</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>50%</td>
-      <td style="text-align: right">54</td>
-      <td style="text-align: right">51.4%</td>
-    </tr>
-    <tr>
-      <td>70%</td>
-      <td style="text-align: right">52</td>
-      <td style="text-align: right">72.1%</td>
-    </tr>
-    <tr>
-      <td>85%</td>
-      <td style="text-align: right">50</td>
-      <td style="text-align: right">87.5%</td>
-    </tr>
-    <tr>
-      <td>95%</td>
-      <td style="text-align: right">47</td>
-      <td style="text-align: right">96.3%</td>
-    </tr>
-  </tbody>
-</table>
+<p class="table-scroll-hint" id="how-many-forecast-hint" hidden="">
+  ↔ Scroll horizontally to view all columns.
+</p>
+
+<div class="table-scroll" role="region" aria-label="How many forecast results" aria-describedby="how-many-forecast-hint">
+
+  <table>
+
+    <thead>
+      <tr>
+        <th scope="col">Target probability</th>
+        <th scope="col">Minimum completed items</th>
+        <th scope="col">Observed simulation frequency</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <th scope="row">50%</th>
+        <td>54</td>
+        <td>51.4%</td>
+      </tr>
+      <tr>
+        <th scope="row">70%</th>
+        <td>52</td>
+        <td>72.1%</td>
+      </tr>
+      <tr>
+        <th scope="row">85%</th>
+        <td>50</td>
+        <td>87.5%</td>
+      </tr>
+      <tr>
+        <th scope="row">95%</th>
+        <td>47</td>
+        <td>96.3%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 <p><strong>How I interpret it:</strong> In the saved simulation, delivering at least <strong>50 items</strong> occurred in <strong>87.5%</strong> of runs, whereas delivering at least <strong>54</strong> occurred in <strong>51.4%</strong>. This gives a PO different scope options to discuss, each with a different level of uncertainty.</p>
 
@@ -181,36 +223,45 @@
 
 <p><strong>Question:</strong> How many sprints might be needed to complete <strong>60 items</strong>?</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>Completion by the end of</th>
-      <th style="text-align: right">Share of simulated runs</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Sprint 5</td>
-      <td style="text-align: right">0.6%</td>
-    </tr>
-    <tr>
-      <td>Sprint 6 — one PI</td>
-      <td style="text-align: right">2.9%</td>
-    </tr>
-    <tr>
-      <td>Sprint 7</td>
-      <td style="text-align: right">85.1%</td>
-    </tr>
-    <tr>
-      <td>Sprint 8</td>
-      <td style="text-align: right">99.9%</td>
-    </tr>
-    <tr>
-      <td>Sprint 9</td>
-      <td style="text-align: right">100%</td>
-    </tr>
-  </tbody>
-</table>
+<p class="table-scroll-hint" id="when-forecast-hint" hidden="">
+  ↔ Scroll horizontally to view all columns.
+</p>
+
+<div class="table-scroll" role="region" aria-label="When forecast results" aria-describedby="when-forecast-hint">
+  
+  <table>
+
+    <thead>
+      <tr>
+        <th scope="col">Completion deadline</th>
+        <th scope="col">Simulated completion probability</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <th scope="row">End of Sprint 5</th>
+        <td>0.6%</td>
+      </tr>
+      <tr>
+        <th scope="row">End of Sprint 6 — one PI</th>
+        <td>2.9%</td>
+      </tr>
+      <tr>
+        <th scope="row">End of Sprint 7</th>
+        <td>85.1%</td>
+      </tr>
+      <tr>
+        <th scope="row">End of Sprint 8</th>
+        <td>99.9%</td>
+      </tr>
+      <tr>
+        <th scope="row">End of Sprint 9</th>
+        <td>100%</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 <p><strong>How I interpret it:</strong> Finishing all 60 items within one PI was unlikely under this model. <strong>Seven sprints</strong> offered about an <strong>85% simulated chance</strong>, while <strong>eight</strong> provided more contingency. The 100% shown at Sprint 9 describes these sampled outcomes—it is <strong>not a guarantee</strong> for a real project.</p>
 
@@ -261,5 +312,8 @@
 
   </nav>
 </footer>
+
+<script src="/assets/js/table-scroll.js" defer></script>
+
 </body>
 </html>

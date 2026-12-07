@@ -13,12 +13,45 @@
 
   <header class="site-header">
     <div class="container nav">
-      <nav aria-label="Main navigation">
-        <a href="{{ '/' | relative_url }}">Home</a>
-        <a href="{{ '/case-studies/' | relative_url }}">Case Studies</a>
-        <a href="{{ '/ideas-and-insights/' | relative_url }}">Ideas &amp; Insights</a>
-        <a href="{{ '/about/' | relative_url }}">About Me</a>
-      </nav>
+      
+<nav aria-label="Main navigation">
+
+  <a href="{{ '/' | relative_url }}"
+     {% if page.url == '/' %}
+       class="nav-active" aria-current="page"
+     {% endif %}>
+    Home
+  </a>
+
+  <a href="{{ '/case-studies/' | relative_url }}"
+     {% if page.url contains '/case-studies/' or page.collection == 'case_studies' %}
+       class="nav-active"
+     {% endif %}
+     {% if page.url == '/case-studies/' %}
+       aria-current="page"
+     {% endif %}>
+    Case Studies
+  </a>
+
+  <a href="{{ '/ideas-and-insights/' | relative_url }}"
+     {% if page.url contains '/ideas-and-insights/' or page.collection == 'insights' %}
+       class="nav-active"
+     {% endif %}
+     {% if page.url == '/ideas-and-insights/' %}
+       aria-current="page"
+     {% endif %}>
+    Ideas &amp; Insights
+  </a>
+
+  <a href="{{ '/about/' | relative_url }}"
+     {% if page.url == '/about/' %}
+       class="nav-active" aria-current="page"
+     {% endif %}>
+    About Me
+  </a>
+
+</nav>
+
     </div>
   </header>
 
@@ -52,5 +85,8 @@
 
   </nav>
 </footer>
+
+<script src="{{ '/assets/js/table-scroll.js' | relative_url }}" defer></script>
+
 </body>
 </html>

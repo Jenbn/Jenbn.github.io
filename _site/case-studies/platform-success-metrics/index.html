@@ -13,12 +13,35 @@
 
   <header class="site-header">
     <div class="container nav">
-      <nav aria-label="Main navigation">
-        <a href="/">Home</a>
-        <a href="/case-studies/">Case Studies</a>
-        <a href="/ideas-and-insights/">Ideas &amp; Insights</a>
-        <a href="/about/">About Me</a>
-      </nav>
+      
+<nav aria-label="Main navigation">
+
+  <a href="/"
+     >
+    Home
+  </a>
+
+  <a href="/case-studies/"
+     
+       class="nav-active"
+     
+     >
+    Case Studies
+  </a>
+
+  <a href="/ideas-and-insights/"
+     
+     >
+    Ideas &amp; Insights
+  </a>
+
+  <a href="/about/"
+     >
+    About Me
+  </a>
+
+</nav>
+
     </div>
   </header>
 
@@ -178,37 +201,50 @@
 
 <p>Some of the measurement areas I considered included:</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>Measurement area</th>
-      <th>Metrics I was interested in</th>
-      <th>What they could help us understand</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><strong>DORA metrics</strong></td>
-      <td>Deployment frequency, lead time for changes, change failure rate and time to restore service</td>
-      <td>How reliably and efficiently we delivered platform changes.</td>
-    </tr>
-    <tr>
-      <td><strong>Developer experience</strong></td>
-      <td>Developer satisfaction, perceived productivity and friction points</td>
-      <td>Whether platform services made everyday development work easier.</td>
-    </tr>
-    <tr>
-      <td><strong>Platform adoption</strong></td>
-      <td>Active teams, capability usage and adoption rates</td>
-      <td>Whether teams were discovering and using the services available to them.</td>
-    </tr>
-    <tr>
-      <td><strong>Self-service efficiency</strong></td>
-      <td>Infrastructure provisioning time, configuration-change lead time and developer waiting time</td>
-      <td>Where manual processes or dependencies on platform support slowed teams down.</td>
-    </tr>
-  </tbody>
-</table>
+<p class="table-scroll-hint" id="platform-metrics-hint" hidden="">
+  ↔ Scroll horizontally to view all columns.
+</p>
+
+<div class="table-scroll" role="region" aria-label="Platform measurement areas" aria-describedby="platform-metrics-hint">
+
+  <table>
+
+    <thead>
+      <tr>
+        <th scope="col">Measurement area</th>
+        <th scope="col">Metrics I was interested in</th>
+        <th scope="col">What they could help us understand</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <th scope="row">DORA metrics</th>
+        <td>Deployment frequency, lead time for changes, change failure rate and time to restore service.</td>
+        <td>How reliably and efficiently we delivered platform changes.</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Developer experience</th>
+        <td>Developer satisfaction, perceived productivity and friction points.</td>
+        <td>Whether platform services made everyday development work easier.</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Platform adoption</th>
+        <td>Active teams, capability usage and adoption rates.</td>
+        <td>Whether teams were discovering and using the services available to them.</td>
+      </tr>
+
+     <tr>
+        <th scope="row">Self-service efficiency</th>
+        <td>Infrastructure provisioning time, configuration-change lead time and developer waiting time.</td>
+        <td>Where manual processes or dependencies on platform support slowed teams down.</td>
+     </tr>
+      
+    </tbody>
+  </table>
+</div>
 
 <p>These were areas I was interested in exploring, rather than metrics I had implemented as part of a comprehensive measurement programme.</p>
 
@@ -270,5 +306,8 @@
 
   </nav>
 </footer>
+
+<script src="/assets/js/table-scroll.js" defer></script>
+
 </body>
 </html>

@@ -156,12 +156,53 @@ I was also interested in exploring broader ways of evaluating platform success, 
 
 Some of the measurement areas I considered included:
 
-| Measurement area | Metrics I was interested in | What they could help us understand |
-| --- | --- | --- |
-| **DORA metrics** | Deployment frequency, lead time for changes, change failure rate and time to restore service | How reliably and efficiently we delivered platform changes. |
-| **Developer experience** | Developer satisfaction, perceived productivity and friction points | Whether platform services made everyday development work easier. |
-| **Platform adoption** | Active teams, capability usage and adoption rates | Whether teams were discovering and using the services available to them. |
-| **Self-service efficiency** | Infrastructure provisioning time, configuration-change lead time and developer waiting time | Where manual processes or dependencies on platform support slowed teams down. |
+<p class="table-scroll-hint" id="platform-metrics-hint" hidden>
+  ↔ Scroll horizontally to view all columns.
+</p>
+
+<div class="table-scroll"
+     role="region"
+     aria-label="Platform measurement areas"
+     aria-describedby="platform-metrics-hint">
+
+  <table>
+
+    <thead>
+      <tr>
+        <th scope="col">Measurement area</th>
+        <th scope="col">Metrics I was interested in</th>
+        <th scope="col">What they could help us understand</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <th scope="row">DORA metrics</th>
+        <td>Deployment frequency, lead time for changes, change failure rate and time to restore service.</td>
+        <td>How reliably and efficiently we delivered platform changes.</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Developer experience</th>
+        <td>Developer satisfaction, perceived productivity and friction points.</td>
+        <td>Whether platform services made everyday development work easier.</td>
+      </tr>
+
+      <tr>
+        <th scope="row">Platform adoption</th>
+        <td>Active teams, capability usage and adoption rates.</td>
+        <td>Whether teams were discovering and using the services available to them.</td>
+      </tr>
+
+     <tr>
+        <th scope="row">Self-service efficiency</th>
+        <td>Infrastructure provisioning time, configuration-change lead time and developer waiting time.</td>
+        <td>Where manual processes or dependencies on platform support slowed teams down.</td>
+     </tr>
+      
+    </tbody>
+  </table>
+</div>
 
 These were areas I was interested in exploring, rather than metrics I had implemented as part of a comprehensive measurement programme.
 
