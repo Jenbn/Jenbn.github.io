@@ -5,6 +5,7 @@ baseurl: ""
 markdown: kramdown
 kramdown:
   input: GFM
+  toc_levels: "2"
 permalink: pretty
 collections:
   case_studies:

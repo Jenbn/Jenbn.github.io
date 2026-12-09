@@ -1,6 +1,6 @@
 ---
-layout: default
-title: "Flow Metrics & Forecasting"
+layout: article
+title: "From Flow Metrics to Better Planning"
 summary: "Using delivery metrics to understand bottlenecks, improve planning conversations and explore Monte Carlo forecasting with synthetic data."
 permalink: /case-studies/flow-metrics/
 order: 2
@@ -10,6 +10,12 @@ order: 2
 # From Flow Metrics to Better Planning
 
 *Technical Business Analysis · Platform Teams · Delivery Predictability · Retrospective Forecasting*
+
+## On this page
+{: .no_toc .toc-inline-title }
+
+* Table of contents
+{:toc}
 
 ## About This Case Study
 

@@ -55,9 +55,14 @@
     </div>
   </header>
 
-  <main id="main-content" tabindex="-1" class="container page-content">
-    {{ content }}
+  
+<main id="main-content"
+      tabindex="-1"
+      class="container page-content{% if page.layout == 'article' %} page-content--article{% endif %}">
+  {% include breadcrumbs.html %}
+  {{ content }}
   </main>
+
 
   
 <footer class="container footer">
@@ -87,6 +92,10 @@
 </footer>
 
 <script src="{{ '/assets/js/table-scroll.js' | relative_url }}" defer></script>
+
+{% if page.layout == "article" %}
+  <script src="{{ '/assets/js/article-toc.js' | relative_url }}" defer></script>
+{% endif %}
 
 </body>
 </html>

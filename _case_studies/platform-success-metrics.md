@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: article
 title: "Measuring What Matters in Platform Teams"
 summary: "Exploring platform success through support patterns, self-service usage and developer feedback."
 permalink: /case-studies/platform-success-metrics/
@@ -10,6 +10,12 @@ order: 3
 # Measuring What Matters in Platform Teams
 
 *Platform Teams · Developer Experience · Product Thinking · Metrics*
+
+## On this page
+{: .no_toc .toc-inline-title }
+
+* Table of contents
+{:toc}
 
 ## About This Case Study
 

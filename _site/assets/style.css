@@ -22,6 +22,8 @@
   --line: #dce5e9;
   --wash: #f4f8f9;
   --paper: #fff;
+  --focus-background: #ffdd00;
+  --focus-text: #0b0c0c;
 }
 
 /* ========================================
@@ -53,14 +55,10 @@ a {
 /* ========================================
    3. Layout and navigation
    ======================================== */
-/* .container, .site-header, .nav */
 
 .container {
   width: min(100% - 40px, 980px);
   margin-inline: auto;
-}
-.site-header {
-  border-bottom: 1px solid var(--line);
 }
 
 /* Header layout */
@@ -69,6 +67,7 @@ a {
   justify-content: center;
   align-items: center;
   padding: 19px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 /* Navigation links */
@@ -81,6 +80,7 @@ a {
 }
 
 .nav nav a {
+  display: inline-block;
   text-decoration: none;
   font-weight: 600;
   font-size: 0.93rem;
@@ -142,6 +142,172 @@ p {
   scroll-margin-top: 2rem;
 }
 
+/* Wider container for long-form articles */
+.page-content--article {
+  width: min(100% - 40px, 1240px);
+}
+
+/* Breadcrumb navigation */
+.breadcrumbs {
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.breadcrumbs li {
+  display: inline-flex;
+  align-items: baseline;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  list-style: none;
+}
+
+.breadcrumbs li + li::before {
+  content: "/";
+  display: inline-block;
+  margin: 0 0.65rem;
+  color: var(--muted);
+}
+
+.breadcrumbs a {
+  display: inline-block;
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.breadcrumbs [aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Article layout and sticky TOC */
+
+/* Default: single-column reading layout */
+.article-layout {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.article-body {
+  min-width: 0;
+}
+
+/* Consistent reading width for article content */
+.article-body > p,
+.article-body > ul:not(#markdown-toc),
+.article-body > ol:not(#markdown-toc),
+.article-body > blockquote {
+  max-width: 72ch;
+}
+
+/* Paragraph spacing */
+.article-body > p {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.article-body > h1 {
+  max-width: 22ch;
+}
+
+/* List spacing and indentation */
+.article-body > ul:not(#markdown-toc),
+.article-body > ol:not(#markdown-toc) {
+  padding-left: 1.25rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Space between list items */
+.article-body > ul:not(#markdown-toc) li + li,
+.article-body > ol:not(#markdown-toc) li + li {
+  margin-top: 0.4rem;
+}
+
+/* Sidebar is only displayed when JavaScript
+   has successfully activated the desktop TOC */
+.article-sidebar {
+  display: none;
+}
+
+.article-sidebar-title {
+  font-weight: 700;
+  margin: 0 0 1rem;
+}
+
+/* Sidebar TOC overrides */
+.article-sidebar #markdown-toc {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  list-style: none;
+}
+
+.article-sidebar #markdown-toc li {
+  list-style: none;
+  padding: 5px 0;
+}
+
+/* Sidebar TOC links */
+.article-sidebar #markdown-toc a {
+  display: block;
+  padding: 6px 10px;
+  border-left: 3px solid transparent;
+  border-radius: 0 4px 4px 0;
+  text-decoration: none;
+}
+
+/* Currently visible article section */
+.article-sidebar #markdown-toc a.is-active {
+  color: var(--ink);
+  font-weight: 700;
+  background: rgba(23, 108, 119, 0.08);
+  border-left-color: var(--accent);
+}
+
+/* Keyboard focus overrides the active-section appearance */
+.article-sidebar #markdown-toc a.is-active:focus-visible {
+  color: var(--focus-text);
+  background-color: var(--focus-background);
+  border-left-color: transparent;
+  text-decoration: none;
+  box-shadow: 0 4px 0 var(--focus-text);
+}
+
+/* Table of contents */
+#markdown-toc {
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 24px 18px 42px;
+  margin: 1rem 0 2.5rem;
+  max-width: 720px;
+}
+
+#markdown-toc li {
+  padding: 4px 0;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#markdown-toc a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
 /* Skip link: hidden until keyboard focus */
 .skip-link {
   position: fixed;
@@ -160,17 +326,20 @@ p {
   transform: translateY(calc(-100% - 8px));
 }
 
+/* Reveal the skip link on focus */
 .skip-link:focus {
   transform: translateY(12px);
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
+}
+
+/* Use the shared yellow focus colours */
+.skip-link:focus-visible {
+  color: var(--focus-text);
+  background-color: var(--focus-background);
 }
 
 /* ========================================
    4. Homepage and cards
    ======================================== */
-/* .eyebrow, .lead, .cards, .card */
-
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -183,7 +352,6 @@ p {
   color: var(--muted);
 }
 /* Cards */
-
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
@@ -248,11 +416,30 @@ p {
   margin: 8px 0 2px;
 }
 
-/* General keyboard focus for all links */
+/* Shared keyboard focus: GOV.UK-inspired */
 a:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 3px;
+  color: var(--focus-text);
+  background-color: var(--focus-background);
+  text-decoration: none;
+  outline: none;
+  box-shadow: 0 4px 0 var(--focus-text);
+  border-radius: 0;
+}
+
+/* Focus overrides for links with existing underline styles */
+.nav nav a:focus-visible,
+.card h2 a:focus-visible,
+.card h3 a:focus-visible {
+  color: var(--focus-text);
+  background-color: var(--focus-background);
+  text-decoration: none;
+  text-decoration-line: none;
+}
+
+/* Preserve the same appearance when focused and hovered */
+.card h2 a:hover:focus-visible,
+.card h3 a:hover:focus-visible {
+  text-decoration: none;
 }
 
 /* Clean focus for linked card headings */
@@ -261,22 +448,14 @@ a:focus-visible {
   display: inline-block;
 }
 
-.card h2 a:focus-visible,
-.card h3 a:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 4px;
-  text-decoration: none;
-}
-
 /* Clear hover feedback */
 a:hover {
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 
-/* Button hover */
-.button-link:hover {
+/* Button hover, unless the link is keyboard-focused */
+.button-link:hover:not(:focus-visible) {
   background: var(--ink);
   color: #fff;
 }
@@ -284,7 +463,6 @@ a:hover {
 /* ========================================
    6. Tables and code
    ======================================== */
-/* table, th, td, code, blockquote */
 
 blockquote {
   border-left: 4px solid var(--accent);
@@ -335,6 +513,7 @@ td {
   overflow-x: auto;
   margin: 1.5rem 0;
   scrollbar-width: auto;
+  scroll-margin-top: 4rem;
 }
 
 .table-scroll table {
@@ -374,8 +553,6 @@ td {
 /* ========================================
    7. Charts and figures
    ======================================== */
-/* chart-image, figure-caption */
-
 .chart-image {
   display: block;
   width: 100%;
@@ -397,7 +574,6 @@ td {
 /* ========================================
    8. Footer
    ======================================== */
-
 /* Footer layout */
 .footer {
   display: flex;
@@ -445,9 +621,7 @@ td {
 /* ========================================
    9. Responsive adjustments
    ======================================== */
-
 /* @media rules */
-
 @media (max-width: 680px) {
   .cards {
     grid-template-columns: 1fr;
@@ -465,5 +639,29 @@ td {
 
   .page-content {
     padding-top: 30px;
+  }
+}
+
+/* Desktop article layout with sticky TOC */
+@media (min-width: 1100px) {
+  .toc-enhanced .article-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+    max-width: none;
+  }
+
+  .toc-enhanced .article-sidebar:not([hidden]) {
+    display: block;
+    position: sticky;
+    top: 24px;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    min-width: 0;
+  }
+
+  .toc-enhanced .toc-inline-title {
+    display: none;
   }
 }

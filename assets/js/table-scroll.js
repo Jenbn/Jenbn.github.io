@@ -31,7 +31,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const table = region.querySelector("table");
     if (table) observer.observe(table);
+
+// Reveal the beginning of a scrollable table on keyboard focus.
+region.addEventListener("focus", () => {
+  if (!region.matches(":focus-visible")) return;
+
+  const hintId = region.getAttribute("aria-describedby");
+  const hint = hintId ? document.getElementById(hintId) : null;
+
+  (hint && !hint.hidden ? hint : region).scrollIntoView({
+    behavior: "auto",
+    block: "start",
+    inline: "nearest"
+    });
   });
+});
 
   window.addEventListener("resize", () => {
     regions.forEach(updateTable);

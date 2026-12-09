@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: article
 title: "Understanding Users Before Migrating Secrets"
 summary: "How user research, story mapping and collaborative planning informed a migration from HashiCorp Vault to AWS Secrets Manager."
 permalink: /case-studies/vault-migration/
@@ -9,6 +9,12 @@ order: 1
 # Understanding Users Before Migrating Secrets
 
 *Technical Business Analysis · User Research · Platform Teams*
+
+## On this page
+{: .no_toc .toc-inline-title }
+
+* Table of contents
+{:toc}
 
 ## About this case study
 

@@ -45,10 +45,55 @@
     </div>
   </header>
 
-  <main id="main-content" tabindex="-1" class="container page-content">
+  
+<main id="main-content"
+      tabindex="-1"
+      class="container page-content page-content--article">
+  
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      <li>
+        <a href="/">Home</a>
+      </li>
+
+      
+        <li>
+          <a href="/ideas-and-insights/">
+            Ideas &amp; Insights
+          </a>
+        </li>
+      
+
+      <li aria-current="page">
+        Your Developers Are Users Too: What I Learned as a BA in a Platform Team
+      </li>
+    </ol>
+  </nav>
+
+
+  <div class="article-layout">
+
+  <aside class="article-sidebar" hidden>
+    <nav aria-label="On this page">
+      <p class="article-sidebar-title">On this page</p>
+    </nav>
+  </aside>
+
+  <article class="article-body">
     <h1 id="your-developers-are-users-too-what-i-learned-as-a-ba-in-a-platform-team">Your Developers Are Users Too: What I Learned as a BA in a Platform Team</h1>
 
 <p><em>Reflections on product thinking, self-service and developer experience from both sides of an internal platform.</em></p>
+
+<h2 class="no_toc toc-inline-title" id="on-this-page">On this page</h2>
+
+<ul id="markdown-toc">
+  <li><a href="#from-reactive-support-to-product-thinking" id="markdown-toc-from-reactive-support-to-product-thinking">From Reactive Support to Product Thinking</a></li>
+  <li><a href="#understanding-developers-as-users" id="markdown-toc-understanding-developers-as-users">Understanding Developers as Users</a></li>
+  <li><a href="#self-service-helping-teams-work-independently" id="markdown-toc-self-service-helping-teams-work-independently">Self-Service: Helping Teams Work Independently</a></li>
+  <li><a href="#why-a-platform-shouldnt-support-everything" id="markdown-toc-why-a-platform-shouldnt-support-everything">Why a Platform Shouldn’t Support Everything</a></li>
+  <li><a href="#the-challenge-of-working-across-teams" id="markdown-toc-the-challenge-of-working-across-teams">The Challenge of Working Across Teams</a></li>
+  <li><a href="#why-platform-teams-still-interest-me" id="markdown-toc-why-platform-teams-still-interest-me">Why Platform Teams Still Interest Me</a></li>
+</ul>
 
 <h2 id="from-reactive-support-to-product-thinking">From Reactive Support to Product Thinking</h2>
 
@@ -62,7 +107,7 @@
 
 <p>That perspective began to change when I returned to the project as a Business Analyst, this time joining the Platform Team itself.</p>
 
-<p>My Delivery Lead and Product Owner had a strong product-thinking mindset. Through conversations with them and resources they recommended, including Team Topologies, Platform Strategy: Innovation Through Harmonization by Gregor Hohpe, and the Product Talk blog, I gradually started to see the platform differently.</p>
+<p>My Delivery Lead and Product Owner had a strong product-thinking mindset. Through conversations with them and resources they recommended, including <a href="https://teamtopologies.com/book"><em>Team Topologies</em></a>, <a href="https://platformstrategy.io/"><em>Platform Strategy: Innovation Through Harmonization</em></a> by Gregor Hohpe, and the <a href="https://www.producttalk.org/">Product Talk blog</a>, I gradually started to see the platform differently.</p>
 
 <p>I realised that a platform team didn’t have to be defined by support tickets and reactive work. It could have its own roadmap, understand its users, investigate their needs and proactively develop capabilities that made their daily work easier.</p>
 
@@ -82,7 +127,7 @@
 
 <p>I learned that <strong>user discovery doesn’t have to be limited to scheduled research sessions</strong>. Informal conversations, recurring support questions and spontaneous feedback can reveal valuable insights too.</p>
 
-<p>This also resonated with what I’d been learning from Teresa Torres’s work on <a href="https://www.producttalk.org/">continuous discovery</a>, particularly the importance of making interactions with users a regular part of product development.</p>
+<p>This also resonated with what I’d been learning from <a href="https://www.producttalk.org/glossary-discovery-continuous-discovery/">Teresa Torres’s work on continuous discovery</a>, particularly the importance of making interactions with users a regular part of product development.</p>
 
 <h2 id="self-service-helping-teams-work-independently">Self-Service: Helping Teams Work Independently</h2>
 
@@ -158,21 +203,12 @@
 
 <p>And that’s what makes the idea of Platform as a Product so interesting to me. It’s about remembering that, behind every pipeline, workflow or shared service, there are people trying to get something done.</p>
 
-<h2 id="further-reading--influences">Further Reading &amp; Influences</h2>
+  </article>
 
-<p>Some of the ideas explored in this article were shaped by conversations with my colleagues and the following resources:</p>
-
-<ul>
-  <li><a href="https://teamtopologies.com/"><em>Team Topologies: Organizing Business and Technology Teams for Fast Flow</em></a> — Matthew Skelton and Manuel Pais. A framework for understanding different team responsibilities, interactions and the role of platform teams in enabling stream-aligned teams.</li>
-  <li><a href="https://architectelevator.com/book/platformstrategy/"><em>Platform Strategy: Innovation Through Harmonization</em></a> — Gregor Hohpe. Insights into platform strategy, standardisation, flexibility and the trade-offs involved in building shared capabilities.</li>
-  <li><a href="https://www.producttalk.org/"><em>Product Talk</em></a> — Teresa Torres. Articles and resources about continuous discovery, understanding user needs and making product decisions informed by research.</li>
-</ul>
-
-<h3 id="ai-assistance-note">AI Assistance Note</h3>
-
-<p>I used ChatGPT to help structure, refine and edit this article. The experiences, observations and reflections are my own, and I reviewed the final content to ensure it accurately represents my perspective.</p>
+</div>
 
   </main>
+
 
   
 <footer class="container footer">
@@ -202,6 +238,10 @@
 </footer>
 
 <script src="/assets/js/table-scroll.js" defer></script>
+
+
+  <script src="/assets/js/article-toc.js" defer></script>
+
 
 </body>
 </html>

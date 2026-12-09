@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: article
 title: "Your Developers Are Users Too: What I Learned as a BA in a Platform Team"
 summary: "Reflections on product thinking, self-service and developer experience from both sides of an internal platform."
 date: 2026-11-27
@@ -10,6 +10,12 @@ permalink: /ideas-and-insights/platform-as-a-product/
 # Your Developers Are Users Too: What I Learned as a BA in a Platform Team
 
 *Reflections on product thinking, self-service and developer experience from both sides of an internal platform.*
+
+## On this page
+{: .no_toc .toc-inline-title }
+
+* Table of contents
+{:toc}
 
 ## From Reactive Support to Product Thinking
 
@@ -23,7 +29,7 @@ I knew they provided shared infrastructure and technical capabilities, but I cou
 
 That perspective began to change when I returned to the project as a Business Analyst, this time joining the Platform Team itself.
 
-My Delivery Lead and Product Owner had a strong product-thinking mindset. Through conversations with them and resources they recommended, including Team Topologies, Platform Strategy: Innovation Through Harmonization by Gregor Hohpe, and the Product Talk blog, I gradually started to see the platform differently.
+My Delivery Lead and Product Owner had a strong product-thinking mindset. Through conversations with them and resources they recommended, including [*Team Topologies*](https://teamtopologies.com/book), [*Platform Strategy: Innovation Through Harmonization*](https://platformstrategy.io/) by Gregor Hohpe, and the [Product Talk blog](https://www.producttalk.org/), I gradually started to see the platform differently.
 
 I realised that a platform team didn't have to be defined by support tickets and reactive work. It could have its own roadmap, understand its users, investigate their needs and proactively develop capabilities that made their daily work easier.
 
@@ -43,7 +49,7 @@ But learning about our users didn't always require a formal interview. During PI
 
 I learned that **user discovery doesn't have to be limited to scheduled research sessions**. Informal conversations, recurring support questions and spontaneous feedback can reveal valuable insights too.
 
-This also resonated with what I'd been learning from Teresa Torres's work on [continuous discovery](https://www.producttalk.org/), particularly the importance of making interactions with users a regular part of product development.
+This also resonated with what I'd been learning from [Teresa Torres's work on continuous discovery](https://www.producttalk.org/glossary-discovery-continuous-discovery/), particularly the importance of making interactions with users a regular part of product development.
 
 ## Self-Service: Helping Teams Work Independently
 
@@ -118,15 +124,3 @@ What I find particularly rewarding is the opportunity to make other people's wor
 I also enjoy the mix of challenges that platform teams bring. There's technical complexity, but also plenty of opportunities to understand people's needs, question assumptions, bring different perspectives together and make thoughtful product decisions.
 
 And that's what makes the idea of Platform as a Product so interesting to me. It's about remembering that, behind every pipeline, workflow or shared service, there are people trying to get something done.
-
-## Further Reading & Influences
-
-Some of the ideas explored in this article were shaped by conversations with my colleagues and the following resources:
-
-- [*Team Topologies: Organizing Business and Technology Teams for Fast Flow*](https://teamtopologies.com/) — Matthew Skelton and Manuel Pais. A framework for understanding different team responsibilities, interactions and the role of platform teams in enabling stream-aligned teams.
-- [*Platform Strategy: Innovation Through Harmonization*](https://architectelevator.com/book/platformstrategy/) — Gregor Hohpe. Insights into platform strategy, standardisation, flexibility and the trade-offs involved in building shared capabilities.
-- [*Product Talk*](https://www.producttalk.org/) — Teresa Torres. Articles and resources about continuous discovery, understanding user needs and making product decisions informed by research.
-
-### AI Assistance Note
-
-I used ChatGPT to help structure, refine and edit this article. The experiences, observations and reflections are my own, and I reviewed the final content to ensure it accurately represents my perspective.
