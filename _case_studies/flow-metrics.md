@@ -217,7 +217,6 @@ from my former employer.
 
 * [Explore the flow metrics and Monte Carlo simulations in Google Sheets](https://docs.google.com/spreadsheets/d/1PH6bDGx60KW_-77tscZUf3xKOBAM4CkPxAl1xB3I/edit?usp=sharing) — Interactive calculations and charts.
 * [Download the synthetic flow-metrics workbook in Excel format](https://github.com/Jenbn/technical-ba-platform-portfolio/blob/main/03-flow-metrics-forecasting/data/team_aqueduct_metrics.xlsx) — Dataset, calculations and saved results.
-* [Read the Team Aqueduct dataset documentation and limitations](https://github.com/Jenbn/technical-ba-platform-portfolio/blob/main/03-flow-metrics-forecasting/README.md) — Assumptions, methodology and AI assistance.
 
 ### How it works and what data it needs
 
@@ -343,9 +342,33 @@ My synthetic workbook contains **four PIs of six two-week sprints**. Sprints **1
 
 ### How I'd apply this in planning
 
-I would use these forecasts as **conversation starters** in PI planning and roadmap discussions: compare a few scope and date options, make their assumptions explicit, and revisit the forecast as team capacity, work mix and dependencies change. I'd also compare forecasts against actual outcomes over time.
+I would use these forecasts as **conversation starters** in PI planning and roadmap discussions: comparing different scope and date options, making assumptions explicit, and communicating the uncertainty behind each forecast.
 
-These results use a **small synthetic history**, particularly for Sprint 6. They assume broadly comparable future conditions and don't explicitly model new scope, dependencies or related delays. The *How Many?* figures above come from a saved snapshot; the live simulations can change when recalculated. **These are demonstrations of the method, not validated predictions for my former team.**
+I'd revisit forecasts as team capacity, work mix and dependencies change, and compare predictions against actual delivery outcomes over time.
+
+The saved *How Many?* results are a snapshot; the live simulations may change when recalculated.
+
+### AI Use & Limitations
+
+I used AI to help generate and adjust the synthetic dataset,
+develop and troubleshoot Google Sheets formulas, and explore
+the Monte Carlo simulations.
+
+I defined the analytical questions, built and reviewed the
+analyses, and interpreted the results myself.
+
+The fictional Team Aqueduct dataset does not contain real
+project records and cannot be used to verify the professional
+outcomes described earlier in this case study.
+
+The simulations are illustrative rather than validated
+predictions. They use a small synthetic sample and assume
+broadly comparable future conditions without fully accounting
+for changing scope, dependencies or differences in work-item
+complexity.
+
+For more detail, see the
+[Team Aqueduct dataset documentation and AI-use notes](https://github.com/Jenbn/technical-ba-platform-portfolio/blob/main/03-flow-metrics-forecasting/README.md).
 
 </details>
 

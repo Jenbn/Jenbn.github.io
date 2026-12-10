@@ -1,0 +1,58 @@
+{% assign entries = nil %}
+{% assign collection_label = "" %}
+{% assign collection_url = "" %}
+{% assign item_label = "" %}
+
+{% if page.collection == "case_studies" %}
+  {% assign entries = site.case_studies | sort: "order" %}
+  {% assign collection_label = "All case studies" %}
+  {% assign collection_url = "/case-studies/" %}
+  {% assign item_label = "case study" %}
+{% elsif page.collection == "insights" %}
+  {% assign entries = site.insights | sort: "date" | reverse %}
+  {% assign collection_label = "All articles" %}
+  {% assign collection_url = "/ideas-and-insights/" %}
+  {% assign item_label = "article" %}
+{% endif %}
+
+{% if entries %}
+  {% assign next_item = nil %}
+  {% assign previous_item = nil %}
+
+  {% for item in entries %}
+    {% if item.url == page.url %}
+      {% assign next_index = forloop.index0 | plus: 1 %}
+      {% assign next_item = entries[next_index] %}
+
+      {% if forloop.index0 > 0 %}
+        {% assign previous_index = forloop.index0 | minus: 1 %}
+        {% assign previous_item = entries[previous_index] %}
+      {% endif %}
+      {% break %}
+    {% endif %}
+  {% endfor %}
+
+  <nav class="article-navigation"
+       aria-label="Continue exploring">
+
+    <a class="button-link article-nav-back"
+       href="{{ collection_url | relative_url }}">
+      &larr; {{ collection_label }}
+    </a>
+
+    {% if next_item %}
+      <a class="button-link"
+         href="{{ next_item.url | relative_url }}">
+        Next {{ item_label }}:
+        {{ next_item.title | escape }} &rarr;
+      </a>
+    {% elsif previous_item %}
+      <a class="button-link"
+         href="{{ previous_item.url | relative_url }}">
+        &larr; Previous {{ item_label }}:
+        {{ previous_item.title | escape }}
+      </a>
+    {% endif %}
+
+  </nav>
+{% endif %}

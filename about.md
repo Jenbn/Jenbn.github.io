@@ -18,6 +18,13 @@ Later, at Thoughtworks, I worked in international, cross-functional teams, first
   I love asking questions, connecting the dots and making complicated things easier to understand.
 </p>
 
+<p>
+  <a class="button-link"
+     href="{{ '/assets/files/Jeni-CV-Portfolio.pdf' | relative_url }}">
+    View my CV (PDF)
+  </a>
+</p>
+
 ## What Drives Me
 
 I enjoy bringing different perspectives together, challenging assumptions and understanding not just *what* we're building, but *why*.
@@ -40,7 +47,7 @@ I created this website as a place to share my experiences, ideas, experiments an
 
 So while you'll find plenty about Business Analysis, platforms and product thinking here, don't be surprised if something completely different makes an appearance too!
 
-## Let's Connect!
+## Let's Connect
 
 Whether you'd like to exchange ideas, chat about platform teams or simply say hello, I'd love to hear from you.
 

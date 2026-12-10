@@ -64,13 +64,17 @@ a {
   margin-inline: auto;
 }
 
-/* Header layout */
+/* Full-width site header divider */
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+/* Header content remains aligned to the site container */
 .nav {
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 19px 0;
-  border-bottom: 1px solid var(--line);
 }
 
 /* Navigation links */
@@ -804,6 +808,30 @@ p {
   margin: 8px 0 2px;
 }
 
+/* Navigation at the end of articles and case studies */
+.article-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3.5rem;
+}
+
+/* Reuse the existing button styles */
+.article-navigation .button-link {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Secondary link: return to collection */
+.article-nav-back {
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+}
+
 /* Shared keyboard focus: GOV.UK-inspired */
 a:focus-visible {
   color: var(--focus-text);
@@ -947,14 +975,19 @@ td {
 /* ========================================
    8. Footer
    ======================================== */
-/* Footer layout */
+
+/* Full-width footer divider */
+.site-footer {
+  border-top: 1px solid var(--line);
+}
+
+/* Footer content aligned to the site container */
 .footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
-  border-top: 1px solid var(--line);
   padding: 28px 0;
   color: var(--muted);
   font-size: 0.9rem;
@@ -989,6 +1022,20 @@ td {
 .footer-links svg {
   display: block;
   flex-shrink: 0;
+}
+
+/* Footer information and transparency link */
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer-meta a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+  font-weight: 600;
 }
 
 /* ========================================
