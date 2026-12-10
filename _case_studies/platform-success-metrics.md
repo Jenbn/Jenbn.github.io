@@ -18,109 +18,147 @@ order: 3
 * Table of contents
 {:toc}
 
-## About This Case Study
+## Case Study Overview
 
-How do we know whether an internal platform is successful? Is delivering features enough, or should we also understand whether those features make developers' work easier?
+How can we tell whether an internal platform is
+successful beyond the features it delivers?
 
-Supporting development teams involves more than delivering new capabilities. It also means understanding how people use them, where they encounter friction and whether they can work independently.
+Our platform provided shared capabilities for
+stream-aligned development teams, including CI/CD,
+cloud infrastructure, access management and support.
 
-This case study explores how I used support ticket analysis, self-service usage data and developer feedback to identify recurring challenges, communicate the value of platform capabilities and inform improvements.
+I wanted to understand how developers experienced
+these services, where they encountered friction and
+whether they could work independently.
 
-It also reflects on measurement approaches I considered but did not implement, and the limitations of interpreting metrics without sufficient context.
+### At a glance
 
-The examples are based on professional experience and recollections. Confidential information has been omitted, and observed patterns are distinguished from quantitatively verified outcomes.
+<dl class="case-facts">
+  <div class="case-fact">
+    <dt>Temporary database-access requests in one month</dt>
+    <dd>~400</dd>
+  </div>
+  <div class="case-fact">
+    <dt>Sources of insight</dt>
+    <dd>3</dd>
+  </div>
+</dl>
 
-## Context & Challenge
+The three sources were support-ticket patterns,
+self-service usage data and developer feedback.
 
-Our internal platform provided shared capabilities to stream-aligned development teams, including CI/CD, cloud infrastructure, access management and support services.
+### Challenge, Contribution & Result
 
-While delivery metrics helped us understand how work progressed, they didn't show the full picture of how developers experienced our platform.
+<dl class="case-overview">
+  <div>
+    <dt>The challenge</dt>
+    <dd>
+      Delivery metrics alone couldn't show whether
+      developers understood, adopted or benefited
+      from our platform capabilities.
+    </dd>
+  </div>
 
-I wanted to better understand whether teams were using our services independently, where they encountered recurring friction and what we could learn from their feedback.
+  <div>
+    <dt>My contribution</dt>
+    <dd>
+      Analysed support tickets and existing
+      self-service usage data, interviewed developers,
+      improved documentation and contributed to
+      product-scope discussions.
+    </dd>
+  </div>
 
-To explore these questions, I combined support-ticket analysis, self-service usage data and direct conversations with developers.
+  <div>
+    <dt>The result</dt>
+    <dd>
+      The findings informed documentation improvements,
+      clearer communication and decisions about
+      platform priorities.
+    </dd>
+  </div>
+</dl>
+
+*The usage figure came from an existing dashboard
+developed by a previous Product Owner. These outcomes
+were not measured as a quantified improvement in
+developer satisfaction or productivity.*
 
 ## From Signals to Improvements
 
-### 1. Support Tickets
+<details class="case-disclosure" markdown="1">
+  <summary>Explore support patterns, self-service usage and developer feedback</summary>
 
-#### Analysing Support Patterns
+### Support Tickets — Identifying Recurring Friction
 
-Our Platform Team used support tickets to handle questions, requests and issues from stream-aligned teams.
+**The challenge**
 
-I regularly reviewed ticket classifications and created an eazyBI report showing ticket volumes by category, sprint and Program Increment (PI). This helped me identify recurring topics and potential gaps between the services we provided and how teams understood or used them.
+Our Platform Team received recurring questions and support requests from development teams. Some requests suggested that people were unaware of existing self-service capabilities or unclear about team responsibilities.
 
-Several patterns emerged:
+**My contribution**
 
-* Some teams were unaware that they should use the relevant self-service pipeline to obtain production database access rather than requesting it directly from the Platform Team.
-* Teams frequently requested assistance with their own CI/CD pipelines, even though operating those pipelines was their responsibility under our shared responsibility model.
-* Questions about database provisioning, AWS services and database queries appeared repeatedly.
+* Created an eazyBI report analysing support-ticket categories across sprints and PIs.
+* Identified recurring questions.
+* Updated FAQs and reorganised Confluence documentation to make guidance easier to find.
+* Co-presented a project-wide technical huddle explaining platform responsibilities and available support channels.
 
-#### Improving Documentation and Communication
+**What changed**
 
-These findings highlighted opportunities to improve communication and make existing information easier to find.
+The analysis helped us identify opportunities to improve documentation, communication and awareness of existing capabilities.
 
-I took several actions:
+I observed changes in support behaviour, but didn't establish a measured reduction in tickets or demonstrate that the documentation changes caused those changes.
 
-* Updated FAQ answers to address recurring questions and shared relevant documentation links in Slack.
-* Reorganised Confluence documentation by archiving outdated content, separating internal technical guidance from user-facing information and making frequently needed information more prominent.
-* Co-presented a project-wide technical huddle explaining where to find documentation, when to contact the Platform Team and what to check before raising a support ticket.
+### Self-Service Usage — Understanding Demand
 
-#### Understanding the Causes Behind Support Requests
+**The challenge**
 
-The analysis suggested that some support requests were driven by unclear responsibilities, limited awareness of existing capabilities or difficulty finding relevant information.
+We wanted to understand how development teams used a self-service capability for temporary production database access.
 
-I observed changes in support behaviour following these improvements, but did not establish a quantified reduction in tickets or prove that the documentation changes caused those changes.
+Previously, the Platform Team had arranged this access manually.
 
-The experience reinforced an important lesson: **support tickets aren't just operational work. They can also provide useful signals about documentation, discoverability and the developer experience.**
+**My contribution**
 
-### 2. Temporary Production Database Access
+* Reviewed an existing dashboard tracking access requests, frequency and duration.
+* Analysed usage patterns and shared the findings with the Platform Team.
+* Used the available data to communicate demand, particularly around production go-live activities.
 
-#### Tracking Feature Usage
+**What we learned**
 
-One of my team's offerings was a self-service capability that allowed stream-aligned teams to request temporary access to production databases for troubleshooting.
+During one go-live period, approximately **400 access requests were recorded in a month**.
 
-Before this capability was available, teams relied on the Platform Team to arrange access manually.
+The figure demonstrated demand for the capability, but it didn't tell us how much time was saved, whether users were satisfied or how many manual support requests were avoided.
 
-I regularly reviewed an existing dashboard that tracked access requests, usage frequency and access duration. The underlying Python script, which used the GitHub API, had been developed by a previous Product Owner. My contribution was analysing and communicating the available data, rather than implementing the tracking solution.
+*The dashboard's underlying Python script was developed by a previous Product Owner, not by me.*
 
-During one go-live period, the dashboard recorded **approximately 400 access requests in a single month**.
+### Developer Feedback — Looking Beyond Usage
 
-#### Making Demand Visible
+**The challenge**
 
-I shared the dashboard's usage chart with our Platform Team to make demand for temporary database access visible, particularly during periods of increased production activity.
+Usage data showed that teams used the capability, but not whether it was easy to use or met their needs.
 
-#### Understanding the Limits of Usage Data
+**My contribution**
 
-The approximately 400 monthly requests demonstrated substantial demand, but they didn't establish how much time the self-service capability saved or how satisfied developers were with it.
+* Identified frequent users and interviewed them about their experience.
+* Asked about usability, documentation, unresolved issues and potential improvements.
+* Invited further feedback through Slack and shared the findings with our Product Owner and team.
 
-The number also couldn't be interpreted as 400 avoided support tickets, since we hadn't established a direct comparison with the previous manual process.
+**What we learned**
 
-### 3. Developer Feedback
+Feedback was generally positive, particularly about usability and documentation.
 
-#### Investigating the User Experience
+One PO requested support for analytical JOIN queries across databases, beyond the capability's intended troubleshooting purpose.
+After investigating the request and finding limited evidence of similar needs, we decided not to expand the feature's scope at that point.
 
-While the usage dashboard showed demand for temporary production database access, it didn't tell us how developers experienced the feature or whether it met their needs.
+This reinforced an important lesson: **not every feature request should become a product requirement.**
 
-After the capability was fully released, I identified frequent users and interviewed them about ease of use, documentation, potential improvements and unresolved issues. I also invited wider feedback through our project Slack channel.
+The interviews provided qualitative insight, not a representative developer-satisfaction measure.
 
-#### Evaluating Feedback and Feature Requests
-
-The feedback was generally positive. Users found the capability straightforward to use and the documentation helpful.
-
-However, one PO wanted to use the feature for analytical JOIN queries across different databases, beyond its intended purpose of troubleshooting production issues.
-
-We explored the request but found limited evidence of similar needs among other users, so we decided not to expand the feature's scope at that point.
-
-#### Informing Product Scope Decisions
-
-I shared the findings with our PO and team, helping us better understand the experience behind the usage metrics.
-
-This reinforced an important lesson about product thinking: **a user request deserves investigation, but not every request justifies expanding a product's scope.**
-
-The interviews provided useful qualitative insights, but they weren't a representative satisfaction survey or a quantified measure of developer experience.
+</details>
 
 ## Other Signs of Platform Success
+
+<details class="case-disclosure" markdown="1">
+  <summary>Explore service reliability and onboarding improvements</summary>
 
 Platform success isn't only about feature adoption or developer satisfaction. Reliable services and clear onboarding also contribute to a positive developer experience.
 
@@ -142,7 +180,12 @@ The material explained what our Platform Team was responsible for, how stream-al
 
 The feedback I received was positive, although I didn't formally measure onboarding effectiveness.
 
+</details>
+
 ## Exploring Better Measures
+
+<details class="case-disclosure" markdown="1">
+  <summary>Explore proposed platform metrics and data-quality limitations</summary>
 
 Beyond the metrics I was already working with, I considered additional ways to evaluate platform success. These ideas were not implemented as a comprehensive measurement framework, but they helped me think more critically about what we could measure and what the results might tell us.
 
@@ -163,55 +206,53 @@ I was also interested in exploring broader ways of evaluating platform success, 
 
 Some of the measurement areas I considered included:
 
-<p class="table-scroll-hint" id="platform-metrics-hint" hidden>
-  ↔ Scroll horizontally to view all columns.
-</p>
+  <p class="table-scroll-hint" id="platform-metrics-hint" hidden>
+    ↔ Scroll horizontally to view all columns.
+  </p>
 
-<div class="table-scroll"
-     role="region"
-     aria-label="Platform measurement areas"
-     aria-describedby="platform-metrics-hint">
+  <div class="table-scroll"
+      role="region"
+      aria-label="Platform measurement areas"
+      aria-describedby="platform-metrics-hint">
 
-  <table>
+    <table>
 
-    <thead>
+      <thead>
+        <tr>
+          <th scope="col">Measurement area</th>
+          <th scope="col">Metrics I was interested in</th>
+          <th scope="col">What they could help us understand</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <th scope="row">DORA metrics</th>
+          <td>Deployment frequency, lead time for changes, change failure rate and time to restore service.</td>
+          <td>How reliably and efficiently we delivered platform changes.</td>
+        </tr>
+
+        <tr>
+          <th scope="row">Developer experience</th>
+          <td>Developer satisfaction, perceived productivity and friction points.</td>
+          <td>Whether platform services made everyday development work easier.</td>
+        </tr>
+
+        <tr>
+          <th scope="row">Platform adoption</th>
+          <td>Active teams, capability usage and adoption rates.</td>
+          <td>Whether teams were discovering and using the services available to them.</td>
+        </tr>
+
       <tr>
-        <th scope="col">Measurement area</th>
-        <th scope="col">Metrics I was interested in</th>
-        <th scope="col">What they could help us understand</th>
+          <th scope="row">Self-service efficiency</th>
+          <td>Infrastructure provisioning time, configuration-change lead time and developer waiting time.</td>
+          <td>Where manual processes or dependencies on platform support slowed teams down.</td>
       </tr>
-    </thead>
-
-    <tbody>
-      <tr>
-        <th scope="row">DORA metrics</th>
-        <td>Deployment frequency, lead time for changes, change failure rate and time to restore service.</td>
-        <td>How reliably and efficiently we delivered platform changes.</td>
-      </tr>
-
-      <tr>
-        <th scope="row">Developer experience</th>
-        <td>Developer satisfaction, perceived productivity and friction points.</td>
-        <td>Whether platform services made everyday development work easier.</td>
-      </tr>
-
-      <tr>
-        <th scope="row">Platform adoption</th>
-        <td>Active teams, capability usage and adoption rates.</td>
-        <td>Whether teams were discovering and using the services available to them.</td>
-      </tr>
-
-     <tr>
-        <th scope="row">Self-service efficiency</th>
-        <td>Infrastructure provisioning time, configuration-change lead time and developer waiting time.</td>
-        <td>Where manual processes or dependencies on platform support slowed teams down.</td>
-     </tr>
-      
-    </tbody>
-  </table>
-</div>
-
-These were areas I was interested in exploring, rather than metrics I had implemented as part of a comprehensive measurement programme.
+        
+      </tbody>
+    </table>
+  </div>
 
 The article [*Platform Team Metrics That Actually Matter: Beyond DORA*](https://platformengineering.com/features/platform-team-metrics-that-actually-matter-beyond-dora/) by Neel Shah provides a useful perspective on combining delivery, adoption, developer experience and operational metrics to evaluate platform value.
 
@@ -229,16 +270,28 @@ This highlighted an important limitation: **before introducing a metric, we need
 
 Without those foundations, even a well-designed dashboard can produce misleading conclusions.
 
-I did not establish a validated support lead-time baseline or measure an improvement in this metric.
+</details>
 
 ## Outcomes & Reflections
 
-What I found most valuable was learning to connect different sources of information rather than relying on a single metric.
+Three lessons stood out from this experience:
 
-Support tickets helped me recognise recurring friction. Usage data made the demand for self-service visible. Conversations with developers provided context that dashboards couldn't capture. Together, these insights informed documentation improvements and discussions about platform priorities.
+1. **Look beyond delivery.** Support requests, usage data
+   and developer conversations reveal different aspects
+   of how a platform is experienced.
 
-I also became more critical of the conclusions we draw from numbers. High usage doesn't necessarily mean high satisfaction, and fewer support requests don't automatically mean fewer problems. Even a useful metric can be misleading if the underlying data is unreliable.
+2. **Interpret metrics in context.** High usage doesn't
+   necessarily mean satisfaction, and fewer support
+   requests don't automatically mean fewer problems.
 
-This experience strengthened my interest in treating internal platforms as products. For me, measuring platform success isn't simply about demonstrating how much a team delivers, but about understanding whether the services it provides genuinely help people work more effectively.
+3. **Combine evidence with product thinking.** Understanding
+   user needs helps teams decide where to improve services,
+   documentation and communication.
 
-**Explore the supporting project:** [Platform Success Metrics on GitHub](https://github.com/Jenbn/technical-ba-platform-portfolio/tree/main/04-platform-success-metrics)
+My work informed documentation improvements and product
+discussions, but I didn't establish a quantified improvement
+in developer satisfaction or productivity.
+
+This experience strengthened my interest in treating
+internal platforms as products, with developers and other
+colleagues as users whose needs deserve attention.

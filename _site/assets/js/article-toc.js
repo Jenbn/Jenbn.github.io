@@ -1,108 +1,153 @@
-
 document.addEventListener("DOMContentLoaded", () => {
   const layout = document.querySelector(".article-layout");
+  const article = document.querySelector(".article-body");
   const sidebar = document.querySelector(".article-sidebar");
   const toc = document.getElementById("markdown-toc");
 
-  if (!layout || !sidebar || !toc) return;
+  if (!layout || !article || !sidebar || !toc) return;
 
   const nav = sidebar.querySelector("nav");
   if (!nav) return;
 
-  // Remember where the original TOC belongs.
-  const placeholder = document.createComment(
-    "Original table of contents position"
-  );
+  const placeholder = document.createComment("Original TOC position");
   toc.before(placeholder);
 
   const desktop = window.matchMedia("(min-width: 1100px)");
 
+  const sections = [...toc.querySelectorAll('a[href^="#"]')]
+    .map((link) => {
+      const id = decodeURIComponent(link.hash.slice(1));
+      const heading = document.getElementById(id);
+
+      return heading ? { link, heading } : null;
+    })
+    .filter(Boolean);
+
+  // Highlight exactly one TOC link.
+  function setActiveSection(current) {
+    sections.forEach(({ link }) => {
+      const active = desktop.matches && link === current?.link;
+
+      link.classList.toggle("is-active", active);
+
+      if (active) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  // Find the section containing a focused element.
+  function sectionForElement(element) {
+    let current = null;
+
+    for (const section of sections) {
+      const position = section.heading.compareDocumentPosition(element);
+
+      if (
+        section.heading === element ||
+        position & Node.DOCUMENT_POSITION_FOLLOWING
+      ) {
+        current = section;
+      } else {
+        break;
+      }
+    }
+
+    return current;
+  }
+
+  // Determine the current section from scroll position.
+  function sectionFromScroll() {
+    const readingPosition = window.innerHeight * 0.25;
+    let current = sections[0] ?? null;
+
+    for (const section of sections) {
+      if (
+        section.heading.getBoundingClientRect().top <= readingPosition
+      ) {
+        current = section;
+      } else {
+        break;
+      }
+    }
+
+    return current;
+  }
+
+  function updateActiveSection() {
+    if (!desktop.matches) {
+      setActiveSection(null);
+      return;
+    }
+
+    const focused = document.activeElement;
+
+    // Keyboard focus takes priority over scroll position.
+    if (focused?.matches(":focus-visible")) {
+      if (article.contains(focused)) {
+        const section = sectionForElement(focused);
+
+        if (section) {
+          setActiveSection(section);
+          return;
+        }
+      }
+
+      if (toc.contains(focused)) {
+        const section = sections.find(({ link }) => link === focused);
+
+        if (section) {
+          setActiveSection(section);
+          return;
+        }
+      }
+    }
+
+    setActiveSection(sectionFromScroll());
+  }
+
+  // Move the existing TOC between article and sidebar.
   function updateTocPosition() {
     if (desktop.matches) {
-      // Move the existing TOC into the sticky sidebar.
       nav.append(toc);
       sidebar.hidden = false;
     } else {
-      // Restore the TOC to its position in the article.
       placeholder.after(toc);
       sidebar.hidden = true;
     }
+
+    updateActiveSection();
   }
 
-  // Enable the enhanced layout only after setup.
+  let updateScheduled = false;
+
+  function scheduleActiveUpdate() {
+    if (updateScheduled) return;
+
+    updateScheduled = true;
+
+    requestAnimationFrame(() => {
+      updateScheduled = false;
+      updateActiveSection();
+    });
+  }
+
+  // Handle keyboard focus within the article and TOC.
+  article.addEventListener("focusin", updateActiveSection);
+  toc.addEventListener("focusin", updateActiveSection);
+
+  // Preserve scroll-based highlighting.
+  window.addEventListener("scroll", scheduleActiveUpdate, {
+    passive: true
+  });
+
+  window.addEventListener("resize", scheduleActiveUpdate);
+
+  desktop.addEventListener("change", updateTocPosition);
+
   document.documentElement.classList.add("toc-enhanced");
 
   updateTocPosition();
-  desktop.addEventListener("change", updateTocPosition);
-
-// Highlight the section currently being read.
-const tocLinks = [...toc.querySelectorAll('a[href^="#"]')];
-
-const sections = tocLinks
-  .map((link) => {
-    const id = decodeURIComponent(link.hash.slice(1));
-    const heading = document.getElementById(id);
-    return heading ? { link, heading } : null;
-  })
-  .filter(Boolean);
-
-function updateActiveSection() {
-  // Only highlight the sticky desktop TOC.
-  if (!desktop.matches) {
-    tocLinks.forEach((link) => {
-      link.classList.remove("is-active");
-      link.removeAttribute("aria-current");
-    });
-    return;
-  }
-
-  // Find the last heading above the reading position.
-  const readingPosition = window.innerHeight * 0.25;
-
-  let current = sections[0];
-
-  for (const section of sections) {
-    if (section.heading.getBoundingClientRect().top <= readingPosition) {
-      current = section;
-    } else {
-      break;
-    }
-  }
-
-  sections.forEach(({ link }) => {
-    const active = current && link === current.link;
-
-    link.classList.toggle("is-active", active);
-
-    if (active) {
-      link.setAttribute("aria-current", "location");
-    } else {
-      link.removeAttribute("aria-current");
-    }
-  });
-}
-
-let updateScheduled = false;
-
-function scheduleActiveUpdate() {
-  if (updateScheduled) return;
-
-  updateScheduled = true;
-
-  requestAnimationFrame(() => {
-    updateScheduled = false;
-    updateActiveSection();
-  });
-}
-
-window.addEventListener("scroll", scheduleActiveUpdate, {
-  passive: true
-});
-
-window.addEventListener("resize", scheduleActiveUpdate);
-
-desktop.addEventListener("change", scheduleActiveUpdate);
-
-updateActiveSection();
-
 });

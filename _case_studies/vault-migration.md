@@ -437,17 +437,16 @@ The main outcomes were:
   defined an MVP and a second release, with pilot
   validation planned before broader migration.
 
-These were **discovery and planning outcomes**.
-
-I left the project before adoption began, so I cannot
-confirm which capabilities were eventually implemented
+These were **discovery and planning outcomes**. I left the
+project before adoption began, so I cannot confirm
+which capabilities were eventually implemented
 or how successful the migration was.
 
 ### How I Would Measure Success
 
-Reflecting on the project, I considered how the team
-could evaluate whether the migration improved the
-experience of its users.
+Reflecting on the project, **The question I'd want to answer:**
+Did the migration make secrets management easier,
+more reliable and more understandable for its users?
 
 Potential measures included:
 
@@ -459,10 +458,6 @@ Potential measures included:
 
 These are retrospective measurement proposals,
 not metrics I implemented or results I observed.
-
-**The question I'd want to answer:**
-Did the migration make secrets management easier,
-more reliable and more understandable for its users?
 
 [Explore my proposed migration evaluation and success metrics](https://github.com/Jenbn/technical-ba-platform-portfolio/tree/main/02-vault-to-aws-sm-migration/migration-evaluation)
 

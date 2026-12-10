@@ -16,7 +16,7 @@ portrait: /assets/images/my-portrait.webp
     <h1 id="home-title">Hi, I'm Jeni.</h1>
 
     <p class="home-tagline">
-      Curious by nature. Analytical by practice.
+      Curious by nature. Analytical by practice. A question-asker at heart.
     </p>
 
     <p class="home-lead">

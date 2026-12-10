@@ -213,6 +213,46 @@ p {
   max-width: 72ch;
 }
 
+/* Shared editorial highlights */
+.article-intro,
+.about-highlight {
+  max-width: 65ch;
+  padding-left: 1.5rem;
+  border-left: 4px solid var(--accent);
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+/* Article-specific introduction */
+.article-intro {
+  margin: 2rem 0 2.5rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+/* About-specific highlight */
+.about-highlight {
+  margin: 2rem 0;
+  font-weight: 600;
+}
+
+/* Highlighted editorial quotation */
+.article-pullquote {
+  max-width: 65ch;
+  margin: 2.5rem 0;
+  padding: 1.5rem 2rem;
+  background: var(--wash);
+}
+
+.article-pullquote p {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.5;
+}
+
 /* Paragraph spacing */
 .article-body > p {
   margin-top: 0;

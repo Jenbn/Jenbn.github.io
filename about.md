@@ -6,37 +6,45 @@ permalink: /about/
 
 # A Little About Me
 
-I'm a curious person who enjoys understanding how things work, asking questions and finding ways to make complex problems simpler.
+I'm curious by nature, a question-asker at heart, and someone who enjoys figuring out how things work—especially when there's a tricky problem to sort out.
 
-Professionally, I'm a **Technical Business Analyst with a background in Quality Analysis**, and a particular interest in product thinking, developer experience and internal platforms.
+I'm a **Technical Business Analyst with a background in QA**, particularly interested in product thinking, developer experience and internal platforms.
 
-Before moving into technology, I worked in tourism and customer-facing roles, where I developed an appreciation for communication, collaboration and understanding different perspectives.
+My journey into technology wasn't exactly a straight line. Before working in software development, I worked in tourism and customer-facing roles, where I discovered how much I enjoy working with people from different backgrounds, understanding their needs and finding solutions together.
 
-At Thoughtworks, I worked in international, cross-functional software teams, first as a QA and later as a Technical BA in a platform team supporting a large automotive organisation.
+Later, at Thoughtworks, I worked in international, cross-functional teams, first as a QA and then as a Technical BA in a platform team supporting a large automotive organisation.
+
+<p class="about-highlight">
+  I love asking questions, connecting the dots and making complicated things easier to understand.
+</p>
 
 ## What Drives Me
 
-I enjoy bringing people together, challenging assumptions and helping teams understand not just *what* they're building, but *why*.
+I enjoy bringing different perspectives together, challenging assumptions and understanding not just *what* we're building, but *why*.
 
-I'm particularly passionate about **Platform as a Product**. Developers are users too, and I believe the tools and platforms they rely on deserve the same attention to usability and user experience as customer-facing products.
+Working in a platform team sparked my interest in **Platform as a Product**. Developers are users too, and the tools and services they rely on deserve the same care and attention as customer-facing products.
 
-My QA background shaped how I approach quality, security and digital accessibility—an area I've continued exploring through my CPACC certification.My BA experience has strengthened my interest in user research, workshop facilitation, product discovery and data-informed decisions.
+My QA background also shaped the way I think about **quality, security and accessibility**. Digital accessibility is especially close to my heart, and obtaining my CPACC certification has been part of exploring that interest further.
 
-I'm continuing to develop towards **Technical Product Ownership**, combining technical understanding with a product mindset and a focus on delivering meaningful value.
+As a BA, I've particularly enjoyed user research, facilitating workshops, working closely with technical teams and using evidence to support better decisions.
+
+I'm continuing to grow towards **Technical Product Ownership**, bringing together my technical understanding, product mindset and passion for improving people's experiences.
 
 ## Beyond Work
 
-When I'm not thinking about technology, you'll probably find me cooking, travelling, discovering different cultures or learning something completely new.
+When I'm not thinking about technology, you'll probably find me experimenting with a new recipe, travelling, exploring different cultures or getting curious about something completely unrelated to work.
 
-One of my current adventures is sailing! I'm working towards my RYA Day Skipper certification and looking forward to developing my sailing skills, gaining more experience on the water and exploring new places along the way.
+One of my latest adventures is **sailing**! I'm working towards my RYA Day Skipper certification, learning the ropes (quite literally!) and looking forward to spending more time on the water.
 
-I started this website to share my professional experiences, experiments and things I'm curious about. Not everything here has to be about technology or Business Analysis!
+I created this website as a place to share my experiences, ideas, experiments and whatever else sparks my curiosity.
+
+So while you'll find plenty about Business Analysis, platforms and product thinking here, don't be surprised if something completely different makes an appearance too!
 
 ## Let's Connect!
 
-If you'd like to exchange ideas, discuss something you've read here or simply say hello, I'd love to hear from you.
+Whether you'd like to exchange ideas, chat about platform teams or simply say hello, I'd love to hear from you.
 
-[Connect with me on LinkedIn](https://www.linkedin.com/in/jenifer-deniz-rodriguez/){:target="_blank" rel="noopener noreferrer"}
+[Connect with me on LinkedIn](https://www.linkedin.com/in/jenifer-deniz-rodriguez/)
 
 ---
 
