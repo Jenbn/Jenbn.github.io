@@ -1,64 +1,119 @@
 ---
 layout: default
 title: Home
+portrait: /assets/images/my-portrait.webp
 ---
 
-<p class="eyebrow">Technical Business Analyst · Product Thinking · Curious Mind</p>
+<section
+  class="home-intro{% if page.portrait %} home-intro--with-portrait{% endif %}"
+  aria-labelledby="home-title">
 
-# From Complexity to Clarity
+  <div class="home-intro-copy">
+    <p class="eyebrow">
+      Technical Business Analyst · Product Thinking
+    </p>
 
-<p class="lead">I'm a Technical Business Analyst with a background in Quality Analysis, a curious mind and a passion for understanding problems, connecting people and making complicated things simpler.</p>
+    <h1 id="home-title">Hi, I'm Jeni.</h1>
 
-Here, I share professional experiences, lessons learned, practical experiments and whatever sparks my curiosity along the way.
+    <p class="home-tagline">
+      Curious by nature. Analytical by practice.
+    </p>
 
-[Get to know me →]({{ '/about/' | relative_url }}){: .button-link }
+    <p class="home-lead">
+      I'm a Technical Business Analyst with a background in
+      Quality Analysis. I enjoy asking questions, making sense of
+      complex problems and helping teams make informed
+      product decisions.
+    </p>
 
-## Featured Case Studies
+    <p>
+      I'm particularly interested in product thinking,
+      developer experience and accessibility.
+      Outside work, I enjoy cooking, travelling,
+      discovering new cultures and learning to sail.
+    </p>
 
-A selection of my work in internal platform teams, exploring user research, agile delivery, developer experience and data-informed decisions.
+    <p>
+      <a href="{{ '/about/' | relative_url }}">
+        Learn more about my background and interests
+      </a>
+    </p>
+  </div>
 
-<div class="cards">
-{% assign featured_cases = site.case_studies | sort: "order" %}
-{% for case in featured_cases limit:3 %}
-  <article class="card">
-    <h3>
-      <a href="{{ case.url | relative_url }}">{{ case.title | escape }}</a>
-    </h3>
-    <p>{{ case.summary | escape }}</p>
-  </article>
-{% endfor %}
-</div>
+  {% if page.portrait %}
+  <figure class="home-portrait">
+    <img
+      src="{{ page.portrait | relative_url }}"
+      alt="Portrait of Jeni"
+      width="480"
+      height="480"
+      loading="eager"
+      decoding="async">
+  </figure>
+  {% endif %}
 
-[Explore all case studies →]({{ '/case-studies/' | relative_url }})
+</section>
 
-## Ideas & Insights
+<section class="home-explore"
+         aria-labelledby="explore-title">
 
-A space for reflections, things I'm learning and ideas I'd like to share — from product thinking and developer experience to sailing and whatever comes next.
+  <h2 id="explore-title">Explore my work and ideas</h2>
 
-<div class="cards">
-{% assign recent_articles = site.insights | sort: "date" | reverse %}
-{% for article in recent_articles limit:3 %}
-  <article class="card">
-    <h3>
-      <a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a>
-    </h3>
-    <p>{{ article.summary | escape }}</p>
-  </article>
-{% endfor %}
-</div>
+  <div class="home-paths">
 
-[Explore all articles →]({{ '/ideas-and-insights/' | relative_url }})
+    <a class="home-path"
+       href="{{ '/case-studies/' | relative_url }}"
+       aria-labelledby="case-studies-title">
 
-## A Little More About Me
+      <svg class="home-path-icon"
+           viewBox="0 0 120 120"
+           aria-hidden="true"
+           focusable="false">
 
-My journey into technology started in tourism and customer-facing roles before moving into Quality Analysis and Business Analysis.
+        <path d="M60 11 L108 98 H12 Z"/>
+        <path d="M60 36 L88 88 H32 Z"/>
+        <path d="M60 59 L72 81 H48 Z"/>
+      </svg>
 
-Outside work, I enjoy cooking, travelling, discovering different cultures and learning new things. My latest adventure is working towards my RYA Day Skipper certification and developing my sailing skills.
+      <h3 id="case-studies-title">Case Studies</h3>
 
-This website is a space for both my professional work and the things I'm curious about beyond it.
+      <p>
+        Explore the challenges I've worked on,
+        from user research to delivery metrics
+        and platform improvement.
+      </p>
 
-[More about me →]({{ '/about/' | relative_url }})
+      <span class="home-path-action" aria-hidden="true">
+        Explore case studies →
+      </span>
+    </a>
 
----
+    <a class="home-path"
+       href="{{ '/ideas-and-insights/' | relative_url }}"
+       aria-labelledby="ideas-insights-title">
 
-**A note on AI and confidentiality:** I used AI as a supporting tool to develop parts of this portfolio, including synthetic datasets, analytical exercises, writing and website development. The professional experiences and contributions described are my own. Examples are anonymised or reconstructed where necessary to protect confidentiality, and retrospective exercises are identified accordingly.
+      <svg class="home-path-icon"
+           viewBox="0 0 120 120"
+           aria-hidden="true"
+           focusable="false">
+
+        <circle cx="60" cy="60" r="46"/>
+        <circle cx="60" cy="60" r="31"/>
+        <circle cx="60" cy="60" r="16"/>
+        <circle class="icon-dot" cx="60" cy="60" r="5"/>
+      </svg>
+
+      <h3 id="ideas-insights-title">Ideas &amp; Insights</h3>
+
+      <p>
+        Read my reflections on platform teams,
+        product thinking, developer experience
+        and things I'm learning.
+      </p>
+
+      <span class="home-path-action" aria-hidden="true">
+        Explore ideas and insights →
+      </span>
+    </a>
+  </div>
+</section>

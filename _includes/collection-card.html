@@ -1,0 +1,27 @@
+<article class="card">
+  <a
+    class="card-link"
+    href="{{ include.item.url | relative_url }}"
+    aria-labelledby="{{ include.id }}">
+
+    {% if include.item.topic %}
+      <span class="card-topic">
+        {{ include.item.topic | escape }}
+      </span>
+    {% endif %}
+
+    {% if include.show_date and include.item.date %}
+      <time
+        class="card-date"
+        datetime="{{ include.item.date | date: '%Y-%m-%d' }}">
+        {{ include.item.date | date: "%-d %B %Y" }}
+      </time>
+    {% endif %}
+
+    <h2 id="{{ include.id }}">
+      {{ include.item.title | escape }}
+    </h2>
+
+    <p>{{ include.item.summary | escape }}</p>
+  </a>
+</article>

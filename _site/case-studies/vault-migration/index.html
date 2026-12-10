@@ -87,7 +87,7 @@
 <h2 class="no_toc toc-inline-title" id="on-this-page">On this page</h2>
 
 <ul id="markdown-toc">
-  <li><a href="#about-this-case-study" id="markdown-toc-about-this-case-study">About this case study</a></li>
+  <li><a href="#case-study-overview" id="markdown-toc-case-study-overview">Case Study Overview</a></li>
   <li><a href="#context--challenge" id="markdown-toc-context--challenge">Context &amp; Challenge</a></li>
   <li><a href="#my-contribution-to-discovery-and-planning" id="markdown-toc-my-contribution-to-discovery-and-planning">My Contribution to Discovery and Planning</a></li>
   <li><a href="#discovery" id="markdown-toc-discovery">Discovery</a></li>
@@ -95,301 +95,483 @@
   <li><a href="#outcomes--reflections" id="markdown-toc-outcomes--reflections">Outcomes &amp; Reflections</a></li>
 </ul>
 
-<h2 id="about-this-case-study">About this case study</h2>
+<h2 id="case-study-overview">Case Study Overview</h2>
 
-<p>Migrating from HashiCorp Vault to AWS Secrets Manager (AWS SM) wasn’t just a technical change. It also required understanding how different users interacted with the service, what challenges they faced and which existing workflows needed to be preserved or improved.</p>
+<p>Migrating from HashiCorp Vault to AWS Secrets Manager wasn’t
+just a technical change. We needed to understand how people
+used the existing service before planning its replacement.</p>
 
-<p>This case study explores how user research and collaborative story mapping informed migration requirements and an agreed Minimum Viable Product (MVP) strategy.</p>
+<h3 id="discovery-at-a-glance">Discovery at a glance</h3>
 
-<p>The supporting materials include reconstructed examples and retrospective proposals. Confidential information has been anonymised or omitted, and the proposed success metrics are not presented as measured project outcomes.</p>
+<dl class="case-facts">
+  <div class="case-fact">
+    <dt>Individual interviews</dt>
+    <dd>12</dd>
+  </div>
+
+  <div class="case-fact">
+    <dt>Platform Team group interviews</dt>
+    <dd>1</dd>
+  </div>
+
+  <div class="case-fact">
+    <dt>Stakeholder groups represented</dt>
+    <dd>7</dd>
+  </div>
+</dl>
+
+<h3 id="challenge-contribution--result">Challenge, Contribution &amp; Result</h3>
+
+<dl class="case-overview">
+  <div>
+    <dt>The challenge</dt>
+    <dd>
+      Plan a technically beneficial migration while preserving
+      important user workflows and reducing operational complexity.
+    </dd>
+  </div>
+
+  <div>
+    <dt>My contribution</dt>
+    <dd>
+      Stakeholder research, interview facilitation,
+      supporting the UX designer in validating research findings, story mapping facilitation and
+      collaborative release planning.
+    </dd>
+  </div>
+
+  <div>
+    <dt>The result</dt>
+    <dd>
+      Research findings informed migration requirements
+      and an agreed MVP and second-release strategy.
+    </dd>
+  </div>
+</dl>
+
+<p><em>These were discovery and planning outcomes, not measured
+migration or adoption results. I left before adoption began.</em></p>
 
 <h2 id="context--challenge">Context &amp; Challenge</h2>
 
-<p>My internal platform team was responsible for maintaining the HashiCorp Vault implementation and managing access to it across a large software programme. This included onboarding and offboarding project members, maintaining access and denial policies, applying software updates, and overseeing the security of the service. Development teams remained responsible for managing their own secrets.</p>
+<details class="case-disclosure">
+  <summary>Explore the context and migration challenges</summary>
 
-<p>Although the wider project already relied heavily on AWS services, secrets management was still supported by a heavily customised Vault implementation.</p>
+  <p>Our internal platform team maintained a heavily customised
+HashiCorp Vault implementation that had become increasingly
+difficult and costly to maintain.</p>
 
-<p>Over time, this implementation had become increasingly difficult to maintain:</p>
+  <p>Although the wider programme already relied heavily on AWS,
+secrets management still depended on this legacy implementation.</p>
 
-<ul>
-  <li><strong>Operational risk:</strong> Vault represented a single point of failure within the platform.</li>
-  <li><strong>Legacy complexity:</strong> The solution had been developed more than five years ago and contained considerable legacy code. The current team also had limited familiarity with its customisation.</li>
-  <li><strong>Manual processes:</strong> Common activities, such as onboarding users and updating access policies, required multiple manual steps.</li>
-  <li><strong>Maintenance costs:</strong> Maintaining or refactoring the existing implementation was considered more expensive than migrating to AWS SM.</li>
-</ul>
+  <p>The main challenges were:</p>
 
-<p>Moving to AWS SM offered an opportunity to reduce these challenges and align secrets management with the wider AWS environment.</p>
+  <ul>
+    <li><strong>Operational risk:</strong> Vault represented a single point
+of failure within the platform.</li>
+    <li><strong>Legacy complexity:</strong> The implementation contained
+considerable custom code and knowledge gaps.</li>
+    <li><strong>Manual administration:</strong> Onboarding and
+access-policy management required multiple manual steps.</li>
+    <li><strong>Maintenance costs:</strong> Maintaining the existing solution
+was considered more expensive than migrating to AWS SM.</li>
+  </ul>
 
-<p>However, replacing the technology was only part of the challenge. Different user groups interacted with Vault in different ways, and the team needed to understand their workflows, permissions and pain points before defining requirements for the new solution.</p>
+  <p>Our Platform Team was responsible for administration, access
+policies, user synchronisation and service maintenance.
+Development teams managed their own secrets.</p>
 
-<p><strong>The key question was: How could we make the migration technically beneficial while ensuring the new solution supported the people using it?</strong></p>
+  <p>Replacing Vault offered an opportunity to simplify operations,
+but the migration also needed to account for different users’
+workflows, permissions and integration requirements.</p>
+
+  <p><strong>The key question:</strong> How could we improve the technical
+solution without making everyday tasks harder for its users?</p>
+
+</details>
 
 <h2 id="my-contribution-to-discovery-and-planning">My Contribution to Discovery and Planning</h2>
 
-<p>I worked within the Platform Team responsible for maintaining Vault and planning its replacement with AWS Secrets Manager.</p>
+<details class="case-disclosure">
+  <summary>Explore my research and planning contributions</summary>
 
-<p>My contributions included:</p>
+  <p>I partnered with a Platform Owner to identify stakeholder
+groups and prepare interview questions.</p>
 
-<ul>
-  <li><strong>Stakeholder research:</strong> Partnered with a Platform Owner to identify stakeholder groups and prepare interview questions.</li>
-  <li><strong>Interview facilitation:</strong> Led 12 individual interviews and one Platform Team group interview, supported by a UX designer who documented the conversations.</li>
-  <li><strong>Research synthesis:</strong> Reviewed and categorised findings with the UX designer, then presented the insights to our Platform Team.</li>
-  <li><strong>Story mapping:</strong> Prepared and facilitated a Mural workshop, working with the team to translate user needs into activities, potential work items and release planning.</li>
-</ul>
+  <p>My contributions spanned four activities:</p>
 
-<p>I also participated in agreeing the initial MVP and second-release split with the Tech Lead, Product Owner and Platform Owners.</p>
+  <ol class="case-steps">
+    <li>
+      <strong>Plan the research.</strong>
+      Identify stakeholder groups and prepare the interview guide.
+    </li>
+    <li>
+      <strong>Listen to users.</strong>
+      Lead 12 individual interviews and one Platform Team group
+      interview, supported by a UX designer documenting the sessions.
+    </li>
+    <li>
+      <strong>Support the research synthesis.</strong>
+      Review the UX designer's interpretation of interview
+      findings, clarify details and help ensure the findings
+      accurately reflected what participants shared.
+    </li>
+    <li>
+      <strong>Turn insights into a plan.</strong>
+      Prepare and facilitate a Mural story-mapping workshop,
+      then help agree MVP and second-release scope with the
+      Tech Lead, Product Owner and Platform Owners.
+    </li>
+  </ol>
+</details>
 
 <h2 id="discovery">Discovery</h2>
 
-<p>Our research involved <strong>12 individual interviews</strong> across six stream-aligned stakeholder groups, each lasting approximately 30–45 minutes, plus <strong>one group interview with our Platform Team</strong>. This helped us understand how users consumed the service and how our team administered and maintained it.</p>
+<details class="case-disclosure">
+  <summary>Explore user interviews and research findings</summary>
 
-<h3 id="different-users-different-needs">Different Users, Different Needs</h3>
+  <p>The research covered six stream-aligned stakeholder groups and our Platform Team. Individual interviews lasted approximately 30–45 minutes.</p>
 
-<p>The research revealed distinct usage patterns across the seven stakeholder groups:</p>
+  <p>We explored how participants accessed and managed secrets, the challenges they experienced and which existing workflows needed to be considered during migration.</p>
 
-<p class="table-scroll-hint" id="vault-users-hint" hidden="">
-  ↔ Scroll horizontally to view all columns.
-</p>
+  <p>The findings helped us understand two things: <strong>how different users interacted with Vault</strong> and <strong>what needed attention when planning its replacement</strong>.</p>
 
-<div class="table-scroll" role="region" aria-label="Vault user groups and interactions" aria-describedby="vault-users-hint">
+  <h3 id="different-users-different-needs">Different Users, Different Needs</h3>
 
-  <table>
+  <p>The research revealed distinct usage patterns across the seven stakeholder groups:</p>
 
-    <thead>
-      <tr>
-        <th scope="col">User groups</th>
-        <th scope="col">Typical interaction with Vault</th>
-      </tr>
-    </thead>
+  <p class="table-scroll-hint" id="vault-users-hint" hidden="">
+    ↔ Scroll horizontally to view all columns.
+  </p>
 
-    <tbody>
-      <tr>
-        <th scope="row">Developers, Tech Leads and Architects</th>
-        <td>Primarily used the CLI to create, update and retrieve secrets for development and integration workflows.</td>
-      </tr>
+  <div class="table-scroll" role="region" aria-label="Vault user groups and interactions" aria-describedby="vault-users-hint">
 
-      <tr>
-        <th scope="row">Project Managers, Product Owners and Quality Analysts</th>
-        <td>Primarily used the UI for role-specific workflows, including accessing test credentials, reading secrets and, for some roles, maintaining shared test-user credentials.</td>
-      </tr>
-    
-     <tr>
-        <th scope="row">Platform Team</th>
-        <td>Administered Vault, managed user onboarding and offboarding, maintained user-synchronisation workflows, updated access and denial policies, and supported the service's operation and security.</td>
-      </tr>
+    <table>
 
-    </tbody>
-  </table>
-</div>
+      <thead>
+        <tr>
+          <th scope="col">User groups</th>
+          <th scope="col">Typical interaction with Vault</th>
+        </tr>
+      </thead>
 
-<p>These differences highlighted the importance of considering both user-facing workflows and platform administration when planning the migration.</p>
+      <tbody>
+        <tr>
+          <th scope="row">Developers, Tech Leads and Architects</th>
+          <td>Primarily used the CLI to create, update and retrieve secrets for development and integration workflows.</td>
+        </tr>
 
-<h3 id="key-research-findings">Key Research Findings</h3>
-
-<p>The research revealed recurring challenges, differences in user workflows and aspects of Vault that users wanted to preserve.</p>
-
-<p class="table-scroll-hint" id="vault-research-findings-hint" hidden="">
-  ↔ Scroll horizontally to view all columns.
-</p>
-
-<div class="table-scroll" role="region" aria-label="Vault research findings and migration implications" aria-describedby="vault-research-findings-hint">
-
-  <table>
-
-    <thead>
-      <tr>
-        <th scope="col">Research theme</th>
-        <th scope="col">What we learned</th>
-        <th scope="col">Implication for migration planning</th>
-      </tr>
-    </thead>
-
-    <tbody>
-      <tr>
-        <th scope="row">Discoverability</th>
-        <td>Users often needed to know the exact path to find a secret.</td>
-        <td>Consider how users could locate authorised secrets without memorising paths.</td>
-      </tr>
-
-      <tr>
-        <th scope="row">Ownership and duplication</th>
-        <td>Shared credentials were sometimes duplicated, causing inconsistent values and errors. Ownership wasn't always clear.</td>
-        <td>Explore clearer ownership, naming conventions and management practices.</td>
-      </tr>
-
-      <tr>
-        <th scope="row">Permissions and administration</th>
-        <td>Some users were unaware of their existing permissions. Our Platform Team also relied on cumbersome custom processes for membership and policy management.</td>
-        <td>Improve permission awareness and investigate simpler administrative workflows.</td>
-      </tr>
-
-     <tr>
-        <th scope="row">Developer workflows and integrations</th>
-        <td>CLI users valued their existing workflows. Developers, Tech Leads and Architects also wanted better CI/CD integration.</td>
-        <td>Preserve important technical workflows and investigate integration requirements.</td>
-     </tr>
-
-     <tr>
-        <th scope="row">Authentication and migration safety</th>
-        <td>Many users wanted access without requiring a VPN. Concerns were also raised about migration errors and the need for a controlled transition.</td>
-        <td>Evaluate secure access options and plan a gradual migration with appropriate validation.</td>
-     </tr>
+        <tr>
+          <th scope="row">Project Managers, Product Owners and Quality Analysts</th>
+          <td>Primarily used the UI for role-specific workflows, including accessing test credentials, reading secrets and, for some roles, maintaining shared test-user credentials.</td>
+        </tr>
       
-    </tbody>
-  </table>
-</div>
+      <tr>
+          <th scope="row">Platform Team</th>
+          <td>Administered Vault, managed user onboarding and offboarding, maintained user-synchronisation workflows, updated access and denial policies, and supported the service's operation and security.</td>
+        </tr>
 
-<p>An important finding was that users generally found Vault straightforward once they had the necessary access and understood how to use it. The migration therefore needed to preserve useful existing experiences, not simply introduce new functionality.</p>
+      </tbody>
+    </table>
+  </div>
 
-<p>These findings represented users’ experiences with our implementation, rather than limitations inherent to HashiCorp Vault. They informed subsequent technical discussions and user story mapping, but did not automatically become approved implementation requirements.</p>
+  <p>These differences highlighted the importance of considering both user-facing workflows and platform administration when planning the migration.</p>
+
+  <h3 id="key-research-findings">Key Research Findings</h3>
+
+  <p>The research revealed recurring challenges, differences in user workflows and aspects of Vault that users wanted to preserve.</p>
+
+  <p class="table-scroll-hint" id="vault-research-findings-hint" hidden="">
+    ↔ Scroll horizontally to view all columns.
+  </p>
+
+  <div class="table-scroll" role="region" aria-label="Vault research findings and migration implications" aria-describedby="vault-research-findings-hint">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th scope="col">Research theme</th>
+          <th scope="col">What we learned</th>
+          <th scope="col">Implication for migration planning</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <th scope="row">Discoverability</th>
+          <td>Users often needed to know the exact path to find a secret.</td>
+          <td>Consider how users could locate authorised secrets without memorising paths.</td>
+        </tr>
+
+        <tr>
+          <th scope="row">Ownership and duplication</th>
+          <td>Shared credentials were sometimes duplicated, causing inconsistent values and errors. Ownership wasn't always clear.</td>
+          <td>Explore clearer ownership, naming conventions and management practices.</td>
+        </tr>
+
+        <tr>
+          <th scope="row">Permissions and administration</th>
+          <td>Some users were unaware of their existing permissions. Our Platform Team also relied on cumbersome custom processes for membership and policy management.</td>
+          <td>Improve permission awareness and investigate simpler administrative workflows.</td>
+        </tr>
+
+      <tr>
+          <th scope="row">Developer workflows and integrations</th>
+          <td>CLI users valued their existing workflows. Developers, Tech Leads and Architects also wanted better CI/CD integration.</td>
+          <td>Preserve important technical workflows and investigate integration requirements.</td>
+      </tr>
+
+      <tr>
+          <th scope="row">Authentication and migration safety</th>
+          <td>Many users wanted access without requiring a VPN. Concerns were also raised about migration errors and the need for a controlled transition.</td>
+          <td>Evaluate secure access options and plan a gradual migration with appropriate validation.</td>
+      </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <p>An important finding was that users generally found Vault straightforward once they had the necessary access and understood how to use it. The migration therefore needed to preserve useful existing experiences, not simply introduce new functionality.</p>
+
+  <p>These findings represented users’ experiences with our implementation, rather than limitations inherent to HashiCorp Vault. They informed subsequent technical discussions and user story mapping, but did not automatically become approved implementation requirements.</p>
+
+</details>
 
 <h2 id="from-research-findings-to-migration-planning">From Research Findings to Migration Planning</h2>
 
-<p>Following the discovery activities, I prepared and facilitated a story-mapping workshop in Mural to help our Platform Team translate research findings into actionable work and define an initial migration strategy.</p>
+<details class="case-disclosure">
+  <summary>Explore story mapping and release planning</summary>
 
-<h3 id="mapping-user-activities-and-dependencies">Mapping User Activities and Dependencies</h3>
+  <p>Following discovery, I prepared and facilitated a remote story-mapping
+workshop in Mural. The goal was to help our Platform Team connect
+user needs with migration activities, technical dependencies
+and release priorities.</p>
 
-<p>Before the workshop, I prepared the stakeholder groups, high-level activities and narrative flow, incorporating insights from our discovery.</p>
+  <h3 id="from-discovery-to-a-shared-plan">From Discovery to a Shared Plan</h3>
 
-<p>During the Mural workshop, our Platform Team reviewed these activities, identified missing steps and broke the workflows into more specific tasks and capabilities.</p>
+  <ol class="case-steps case-process">
+    <li>
+      <strong>Understand user needs.</strong>
+      The UX designer synthesised the interview findings,
+      consulting me to validate her interpretation.
+      These findings highlighted user workflows,
+      pain points and requirements to investigate.
+    </li>
 
-<p>This gave us a shared view of the migration scope, covering user-facing needs, operational responsibilities and technical considerations.</p>
+    <li>
+      <strong>Map user activities.</strong>
+      I prepared the stakeholder groups, high-level
+      activities and narrative flow before facilitating
+      the Mural workshop. Together, the Platform Team
+      reviewed the activities, identified missing steps
+      and broke the workflows into more specific tasks
+      and capabilities.
+    </li>
 
-<h3 id="defining-the-mvp-and-release-strategy">Defining the MVP and Release Strategy</h3>
+    <li>
+      <strong>Identify priorities and dependencies.</strong>
+      We used the story map to discuss potential work
+      items, dependencies and release priorities.
+      Technical investigations were tracked
+      separately as spikes.
+    </li>
 
-<p>Together with the Tech Lead, Product Owner and Platform Owners, we agreed on an initial two-release approach, which we subsequently presented to the wider team for feedback.</p>
+    <li>
+      <strong>Agree on a release strategy.</strong>
+      Together with the Tech Lead, Product Owner
+      and Platform Owners, I helped agree an initial
+      MVP and second-release plan. We subsequently
+      presented this approach to the wider team
+      for feedback.
+    </li>
+  </ol>
 
-<p class="table-scroll-hint" id="secrets-manager-release-hint" hidden="">
-  ↔ Scroll horizontally to view all columns.
-</p>
+  <p>The story map provided a shared reference for discussing
+the migration scope, covering user-facing workflows,
+platform administration and technical considerations.</p>
 
-<div class="table-scroll" role="region" aria-label="Secrets manager release strategy" aria-describedby="secrets-manager-release-hint">
+  <h3 id="planned-release-strategy">Planned Release Strategy</h3>
 
-  <table>
-    <caption>Planned migration releases and their scope</caption>
+  <dl class="case-releases">
+    <div>
+      <dt>Release 1 — MVP</dt>
+      <dd>
+        Enable the core AWS Secrets Manager workflows
+        and onboard the Platform Team and two pilot
+        stream-aligned teams with different technology
+        stacks. Use dummy secrets to validate permissions,
+        workflows and integrations before wider adoption.
+      </dd>
+    </div>
 
-    <thead>
-      <tr>
-        <th scope="col">Release</th>
-        <th scope="col">Focus</th>
-      </tr>
-    </thead>
+    <div>
+      <dt>Release 2 — Broader migration</dt>
+      <dd>
+        Extend automation, support migration across
+        additional teams and work towards retiring Vault.
+      </dd>
+    </div>
+  </dl>
 
-    <tbody>
-      <tr>
-        <th scope="row">Release 1 — MVP</th>
-        <td>Enable core AWS SM workflows and onboard the Platform Team and two pilot stream-aligned teams with different technology stacks. Use dummy secrets to validate permissions, workflows and integration before wider adoption.</td>
-      </tr>
+  <p>The aim was to validate essential workflows with a
+small group of users before expanding the migration.</p>
 
-      <tr>
-        <th scope="row">Release 2</th>
-        <td>Extend automation, support broader migration across teams and work towards retiring Vault.</td>
-      </tr>
+  <p><em>These were planned releases, not confirmed implementation
+outcomes.</em></p>
 
-    </tbody>
-  </table>
-</div>
+  <h3 id="defining-responsibilities-and-automation">Defining Responsibilities and Automation</h3>
 
-<p>The objective was to validate the essential workflows with a small group of users before expanding the migration.</p>
+  <p>Alongside release planning, we explored how AWS Secrets Manager could reduce manual administration and clarify responsibilities.</p>
 
-<p>The story map gave us a shared reference for discussing work items, dependencies and release priorities. Technical investigation tasks were tracked separately as spikes.</p>
+  <p>The proposed approach separated <strong>managing secret structures</strong> from <strong>managing secret values</strong>, with predefined automation handling provisioning and authorised users maintaining values.</p>
 
-<h3 id="defining-responsibilities-and-automation">Defining Responsibilities and Automation</h3>
+  <p>The following table summarises the intended responsibilities.</p>
 
-<p>Alongside release planning, we considered how AWS SM could simplify existing workflows and reduce manual administration.</p>
+  <p class="table-scroll-hint" id="secrets-management-responsibilities-hint" hidden="">
+    ↔ Scroll horizontally to view all columns.
+  </p>
 
-<p>The intended approach separated the management of secret structures from the management of their values:</p>
+  <div class="table-scroll" role="region" aria-label="Planned secrets management responsibilities" aria-describedby="secrets-management-responsibilities-hint">
 
-<p class="table-scroll-hint" id="secrets-management-responsibilities-hint" hidden="">
-  ↔ Scroll horizontally to view all columns.
-</p>
+    <table>
+      <caption>Intended responsibilities for managing secrets in AWS Secrets Manager</caption>
 
-<div class="table-scroll" role="region" aria-label="Planned secrets management responsibilities" aria-describedby="secrets-management-responsibilities-hint">
+      <thead>
+        <tr>
+          <th scope="col">Actor</th>
+          <th scope="col">Intended responsibility</th>
+        </tr>
+      </thead>
 
-  <table>
-    <caption>Intended responsibilities for managing secrets in AWS Secrets Manager</caption>
+      <tbody>
+        <tr>
+          <th scope="row">CI/CD workflows</th>
+          <td>Create and delete secret structures through predefined automation.</td>
+        </tr>
 
-    <thead>
-      <tr>
-        <th scope="col">Actor</th>
-        <th scope="col">Intended responsibility</th>
-      </tr>
-    </thead>
+        <tr>
+          <th scope="row">Authorised users</th>
+          <td>Add, read and update secret values through the AWS Management Console.</td>
+        </tr>
 
-    <tbody>
-      <tr>
-        <th scope="row">CI/CD workflows</th>
-        <td>Create and delete secret structures through predefined automation.</td>
-      </tr>
+        <tr>
+          <th scope="row">Applications and services</th>
+          <td>Retrieve authorised secrets during execution.</td>
+        </tr>
 
-      <tr>
-        <th scope="row">Authorised users</th>
-        <td>Add, read and update secret values through the AWS Management Console.</td>
-      </tr>
+        <tr>
+          <th scope="row">Platform Team</th>
+          <td>Maintain shared capabilities, access patterns and supporting workflows.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 
-      <tr>
-        <th scope="row">Applications and services</th>
-        <td>Retrieve authorised secrets during execution.</td>
-      </tr>
+  <p>This approach aimed to standardise provisioning, reduce manual tasks and avoid exposing sensitive values through CI/CD pipelines.</p>
 
-      <tr>
-        <th scope="row">Platform Team</th>
-        <td>Maintain shared capabilities, access patterns and supporting workflows.</td>
-      </tr>
-    </tbody>
-  </table>
-</div>
+  <p>It also addressed findings related to ownership, permissions and developer workflows.</p>
 
-<p>This approach aimed to standardise secret provisioning, clarify responsibilities and reduce the risk of exposing sensitive values through CI/CD pipelines.</p>
+  <p><em>These were proposed responsibilities, not confirmation that the workflows were implemented.</em></p>
 
-<p>It also connected several findings from our research, particularly around permissions, ownership, developer workflows and the need to reduce manual operational tasks.</p>
+  <h3 id="supporting-artifacts">Supporting Artifacts</h3>
 
-<p><em>The story map and release slices presented in this portfolio are reconstructed and anonymised. They reflect the planning approach, not a claim that every mapped capability was implemented or delivered exactly as planned.</em></p>
+  <p>The following reconstructed and anonymised examples show
+how discovery findings were translated into migration planning.</p>
 
-<h3 id="supporting-artifacts">Supporting Artifacts</h3>
+  <ul>
+    <li>
+      <p><strong><a href="https://github.com/Jenbn/technical-ba-platform-portfolio/tree/main/02-vault-to-aws-sm-migration/story-map">Explore the reconstructed migration story map</a></strong> — User activities, workshop structure, planned release slices and technical investigations.</p>
+    </li>
+    <li>
+      <p><strong><a href="https://github.com/Jenbn/technical-ba-platform-portfolio/tree/main/02-vault-to-aws-sm-migration/work-items">Review example migration work items and acceptance criteria</a></strong> — Examples of a user story, technical spike, support ticket and bug.</p>
+    </li>
+  </ul>
 
-<p>The following reconstructed artifacts provide more detail about how we translated discovery into migration planning:</p>
+  <p><em>These examples are reconstructed for portfolio purposes.
+They are not verbatim project records or evidence of
+completed implementation.</em></p>
 
-<ul>
-  <li><a href="https://github.com/Jenbn/technical-ba-platform-portfolio/tree/main/02-vault-to-aws-sm-migration/story-map">User Story Map</a> — Workshop approach, agreed release slices and technical investigations.</li>
-  <li><a href="https://github.com/Jenbn/technical-ba-platform-portfolio/tree/main/02-vault-to-aws-sm-migration/work-items">Work Item Examples</a> — Examples of a user story, technical spike, support ticket and bug, including requirements and acceptance criteria.</li>
-</ul>
-
-<p><em>These artifacts are reconstructed and anonymised for portfolio purposes and should not be interpreted as verbatim project records or evidence of completed implementation.</em></p>
+</details>
 
 <h2 id="outcomes--reflections">Outcomes &amp; Reflections</h2>
 
 <h3 id="what-we-achieved">What We Achieved</h3>
 
-<p>Our discovery and planning work gave the Platform Team a more informed foundation for the migration.</p>
+<p>Our discovery and planning work gave the Platform Team
+a better-informed foundation for the migration.</p>
 
-<p>Instead of relying solely on technical assumptions, we could consider real user workflows, operational challenges and integration needs when discussing requirements and priorities.</p>
+<p>The main outcomes were:</p>
 
-<p>The story-mapping workshop provided a shared reference for migration planning, resulting in an agreed initial MVP and release strategy. We also discussed ways to assess adoption, workflow reliability and readiness to retire Vault.</p>
+<ul>
+  <li><strong>A clearer understanding of user needs:</strong> Interviews
+revealed different workflows, recurring challenges
+and expectations for the new solution.</li>
+  <li><strong>A shared view of the migration scope:</strong> Story mapping
+connected user activities, operational responsibilities
+and technical dependencies.</li>
+  <li><strong>An agreed initial release strategy:</strong> The team
+defined an MVP and a second release, with pilot
+validation planned before broader migration.</li>
+</ul>
 
-<p>These were discovery and planning outcomes. I left the project before adoption began, so I cannot confirm which capabilities or metrics were eventually implemented or how successful the migration was.</p>
+<p>These were <strong>discovery and planning outcomes</strong>.</p>
 
-<h3 id="measuring-success-beyond-delivery">Measuring Success Beyond Delivery</h3>
+<p>I left the project before adoption began, so I cannot
+confirm which capabilities were eventually implemented
+or how successful the migration was.</p>
 
-<p>Reflecting on the project, I explored additional ways to evaluate whether the migration improved the experience of the people using and maintaining the service.</p>
+<h3 id="how-i-would-measure-success">How I Would Measure Success</h3>
 
-<p>My retrospective proposals included monitoring support requests, identifying documentation gaps and collecting developer feedback during and after migration.</p>
+<p>Reflecting on the project, I considered how the team
+could evaluate whether the migration improved the
+experience of its users.</p>
 
-<p>Together with adoption and operational metrics, these could help answer a broader question: <strong>Did the migration make secrets management easier, more reliable and more understandable for its users?</strong></p>
+<p>Potential measures included:</p>
+
+<ul>
+  <li>Adoption of AWS Secrets Manager across teams.</li>
+  <li>Support requests and recurring documentation gaps.</li>
+  <li>Reliability of automated workflows.</li>
+  <li>Developer feedback on usability and self-service.</li>
+  <li>Readiness to retire the legacy Vault implementation.</li>
+</ul>
+
+<p>These are retrospective measurement proposals,
+not metrics I implemented or results I observed.</p>
+
+<p><strong>The question I’d want to answer:</strong>
+Did the migration make secrets management easier,
+more reliable and more understandable for its users?</p>
+
+<p><a href="https://github.com/Jenbn/technical-ba-platform-portfolio/tree/main/02-vault-to-aws-sm-migration/migration-evaluation">Explore my proposed migration evaluation and success metrics</a></p>
 
 <h3 id="key-takeaways">Key Takeaways</h3>
 
 <p>This experience reinforced three lessons for me:</p>
 
-<ul>
-  <li><strong>Understand users before defining solutions.</strong> Even technically motivated migrations can significantly affect people’s daily workflows.</li>
-  <li><strong>Make decisions collaboratively.</strong> Combining user research with technical expertise helps connect needs, constraints and release priorities.</li>
-  <li><strong>Think beyond implementation.</strong> Migration success should also consider adoption, usability and operational impact.</li>
-</ul>
+<ol>
+  <li>
+    <p><strong>Understand users before defining solutions.</strong>
+Even technically motivated migrations affect
+people’s daily workflows.</p>
+  </li>
+  <li>
+    <p><strong>Make decisions collaboratively.</strong>
+User research and technical expertise together
+help connect needs, constraints and priorities.</p>
+  </li>
+  <li>
+    <p><strong>Think beyond implementation.</strong>
+Migration success should also consider adoption,
+usability and operational impact.</p>
+  </li>
+</ol>
 
-<p>For me, this project demonstrated the value of product thinking within an internal platform team: recognising developers and other internal stakeholders as users whose needs deserve attention.</p>
-
-<p><strong>Explore further:</strong> <a href="https://github.com/Jenbn/technical-ba-platform-portfolio/tree/main/02-vault-to-aws-sm-migration/migration-evaluation">Migration Evaluation &amp; Success Metrics</a></p>
+<p>For me, this project demonstrated the value of
+product thinking within an internal platform team:
+recognising developers and other internal stakeholders
+as users whose needs deserve attention.</p>
 
   </article>
 

@@ -2,17 +2,5 @@
   "MD013": false,
   "MD025": false,
   "MD036": false,
-  "MD033": {
-    "allowed_elements": [
-      "div",
-      "table",
-      "caption",
-      "thead",
-      "tbody",
-      "tr",
-      "th",
-      "td",
-      "p"
-    ]
-  }
+  "MD033": false
 }

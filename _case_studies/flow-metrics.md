@@ -2,6 +2,7 @@
 layout: article
 title: "From Flow Metrics to Better Planning"
 summary: "Using delivery metrics to understand bottlenecks, improve planning conversations and explore Monte Carlo forecasting with synthetic data."
+topic: "Delivery Metrics · Forecasting"
 permalink: /case-studies/flow-metrics/
 order: 2
 ---
@@ -33,9 +34,9 @@ All fictional data and simulations are clearly distinguished from the profession
 
 The supporting workbook models a fictional team, **Team Aqueduct**, using synthetic data—not historical records from my employer. It contains the metric calculations, charts and forecasting simulations.
 
-- **[Download the Excel workbook](https://github.com/Jenbn/technical-ba-platform-portfolio/blob/main/03-flow-metrics-forecasting/data/team_aqueduct_metrics.xlsx)** — Data, calculations and visualisations.
-- **[Read the dataset README](https://github.com/Jenbn/technical-ba-platform-portfolio/blob/main/03-flow-metrics-forecasting/README.md)** — Modelling context, AI assistance and limitations.
-- **[Explore the Analysis in Google Sheets](https://docs.google.com/spreadsheets/d/1PH6bDGx60KW_-77tscZUf3W54xKOBAM4CkPxAl1xB3I/edit?usp=sharing)** - View the metrics, charts and Monte Carlo simulations.
+* **[Download the Excel workbook](https://github.com/Jenbn/technical-ba-platform-portfolio/blob/main/03-flow-metrics-forecasting/data/team_aqueduct_metrics.xlsx)** — Data, calculations and visualisations.
+* **[Read the dataset README](https://github.com/Jenbn/technical-ba-platform-portfolio/blob/main/03-flow-metrics-forecasting/README.md)** — Modelling context, AI assistance and limitations.
+* **[Explore the Analysis in Google Sheets](https://docs.google.com/spreadsheets/d/1PH6bDGx60KW_-77tscZUf3xKOBAM4CkPxAl1xB3I/edit?usp=sharing)** - View the metrics, charts and Monte Carlo simulations.
 
 ## Flow Metrics at a Glance
 
@@ -126,8 +127,8 @@ I had already worked with throughput and percentiles during the project, but **I
 
 Monte Carlo forecasting repeatedly samples **historical throughput** to simulate a range of future delivery outcomes. It helps answer two different planning questions:
 
-- **How Many?** How much work could be completed within a fixed timebox?
-- **When?** How many sprints might be needed to finish a fixed backlog?
+* **How Many?** How much work could be completed within a fixed timebox?
+* **When?** How many sprints might be needed to finish a fixed backlog?
 
 My synthetic workbook contains **four PIs of six two-week sprints**. Sprints **1–5** represent normal development; Sprint **6** includes one week of carryover work and one innovation week. To reflect that difference, I sampled from two pools: **20 regular sprints** and **four Sprint 6 observations**, across **1,000 simulations**.
 

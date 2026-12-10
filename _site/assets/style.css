@@ -16,12 +16,15 @@
 
 :root {
   color-scheme: light;
-  --ink: #19304a;
-  --muted: #576779;
-  --accent: #176c77;
-  --line: #dce5e9;
-  --wash: #f4f8f9;
-  --paper: #fff;
+
+  --ink: #302b28;
+  --muted: #51463f;
+  --accent: #703529;
+  --line: #d8d0c6;
+  --wash: #f1ece5;
+  --paper: #faf8f4;
+
+  /* Focus colours for keyboard navigation */
   --focus-background: #ffdd00;
   --focus-text: #0b0c0c;
 }
@@ -222,7 +225,7 @@ p {
 
 /* List spacing and indentation */
 .article-body > ul:not(#markdown-toc),
-.article-body > ol:not(#markdown-toc) {
+.article-body > ol:not(#markdown-toc, .case-steps) {
   padding-left: 1.25rem;
   margin-top: 0.75rem;
   margin-bottom: 1.5rem;
@@ -230,14 +233,169 @@ p {
 
 /* Space between list items */
 .article-body > ul:not(#markdown-toc) li + li,
-.article-body > ol:not(#markdown-toc) li + li {
+.article-body > ol:not(#markdown-toc, .case-steps) li + li {
   margin-top: 0.4rem;
+}
+
+/* Case-study components */
+
+/* Discovery facts */
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.case-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--wash);
+  border-radius: 6px;
+}
+
+.case-fact dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.case-fact dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Challenge, contribution and result */
+.case-overview {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2rem 0;
+  padding-left: 1.5rem;
+  border-left: 4px solid var(--accent);
+}
+
+.case-overview dt {
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.case-overview dd {
+  margin: 0;
+  max-width: 66ch;
+  color: var(--ink);
+}
+
+/* Research-to-planning steps */
+.case-steps {
+  max-width: 72ch;
+  margin: 1.5rem 0 2rem;
+  padding-left: 1.75rem;
+}
+
+.case-steps li {
+  padding-left: 0.5rem;
+}
+
+.case-steps li + li {
+  margin-top: 1rem;
+}
+
+.case-steps li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Story-mapping process */
+.case-process li {
+  padding: 1rem 1.25rem;
+  background: var(--wash);
+  border-radius: 6px;
+}
+
+/* Planned release strategy */
+.case-releases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.case-releases > div {
+  min-width: 0;
+  padding: 1.5rem;
+  background: var(--wash);
+  border-radius: 6px;
+}
+
+.case-releases dt {
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.case-releases dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* Expandable case-study sections */
+.case-disclosure {
+  margin: 1rem 0 2rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* Native disclosure control */
+.case-disclosure > summary {
+  padding: 1rem 1.25rem;
+  background: var(--wash);
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+/* Keyboard focus */
+.case-disclosure > summary:focus-visible {
+  color: var(--focus-text);
+  background: var(--focus-background);
+  outline: 3px solid var(--focus-text);
+  outline-offset: 2px;
+}
+
+/* Space around expanded content */
+.case-disclosure[open] {
+  padding-bottom: 1.25rem;
+}
+
+.case-disclosure[open] > summary {
+  margin-bottom: 1.25rem;
+}
+
+/* Expanded content spacing */
+.case-disclosure > :not(summary) {
+  margin-left: 1.25rem;
+  margin-right: 1.25rem;
+}
+
+/* Prevent unnecessary horizontal overflow */
+.case-disclosure {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* Sidebar is only displayed when JavaScript
    has successfully activated the desktop TOC */
 .article-sidebar {
   display: none;
+  background: var(--wash);
+  border-radius: 8px;
+  padding: 20px;
 }
 
 .article-sidebar-title {
@@ -274,7 +432,7 @@ p {
 .article-sidebar #markdown-toc a.is-active {
   color: var(--ink);
   font-weight: 700;
-  background: rgba(23, 108, 119, 0.08);
+  background: transparent;
   border-left-color: var(--accent);
 }
 
@@ -340,6 +498,7 @@ p {
 /* ========================================
    4. Homepage and cards
    ======================================== */
+/* Shared introductory text */
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -351,7 +510,163 @@ p {
   font-size: 1.16rem;
   color: var(--muted);
 }
-/* Cards */
+
+/* Homepage introduction */
+.home-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.home-intro-copy {
+  min-width: 0;
+  max-width: 72ch;
+}
+
+.home-intro h1 {
+  margin-bottom: 0.75rem;
+}
+
+.home-tagline {
+  color: var(--accent);
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.home-lead {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+.home-intro-copy p {
+  max-width: 66ch;
+}
+
+/* Optional circular portrait */
+.home-portrait {
+  margin: 0;
+  width: 100%;
+  max-width: 260px;
+  justify-self: center;
+}
+
+.home-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: 50%;
+}
+
+/* Homepage section navigation */
+.home-explore {
+  margin-top: 3rem;
+}
+
+.home-paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.home-path {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+
+  min-width: 0;
+  padding: 2rem;
+
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+
+  color: var(--ink);
+  text-decoration: none;
+
+  transition:
+    background-color 150ms ease,
+    transform 150ms ease;
+}
+
+/* Decorative geometric motifs */
+.home-path-icon {
+  width: 110px;
+  height: 110px;
+  max-width: 100%;
+  align-self: center;
+  margin-bottom: 0.5rem;
+
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.home-path-icon .icon-dot {
+  fill: var(--accent);
+  stroke: none;
+}
+
+/* Navigation panel content */
+.home-path h3 {
+  margin: 0;
+  color: var(--ink);
+}
+
+.home-path p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.home-path-action {
+  margin-top: auto;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Keyboard focus for entire navigation panel */
+.home-path:focus-visible {
+  color: var(--focus-text);
+  background: var(--focus-background);
+  outline: 2px solid var(--focus-text);
+  outline-offset: 0;
+  box-shadow: 0 4px 0 var(--focus-text);
+  border-radius: 0;
+}
+
+.home-path:focus-visible h3,
+.home-path:focus-visible p,
+.home-path:focus-visible .home-path-action {
+  color: var(--focus-text);
+}
+
+.home-path:focus-visible .home-path-action {
+  text-decoration: none;
+}
+
+.home-path:focus-visible .home-path-icon {
+  stroke: var(--focus-text);
+}
+
+.home-path:focus-visible .icon-dot {
+  fill: var(--focus-text);
+}
+
+/* ========================================
+   Collection cards
+   ======================================== */
+
+/* Card grid */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
@@ -359,45 +674,78 @@ p {
   margin: 30px 0;
 }
 
+/* Card container */
 .card {
+  min-width: 0;
+  background: var(--wash);
   border: 1px solid var(--line);
   border-radius: 12px;
+}
+
+/* Entire card is a link */
+.card-link {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  height: 100%;
   padding: 24px;
-  background: var(--wash);
-  min-width: 0;
+  border-radius: inherit;
+  color: var(--ink);
+  text-decoration: none;
 }
 
-.card p {
-  margin: 0;
+/* Topic labels and dates */
+.card-topic,
+.card-date {
   color: var(--muted);
-  line-height: 1.65;
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
-/* Linked card titles */
-.card h2 a,
-.card h3 a {
+.card-topic {
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+/* Card headings */
+.page-content .card h2 {
+  margin: 0;
   color: var(--accent);
+  font-size: 1.2rem;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 
-.card h2 a:hover,
-.card h3 a:hover {
-  text-decoration-thickness: 2px;
+/* Card descriptions */
+.card p {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.65;
 }
 
-/* Card headings */
-.page-content .card h2,
-.page-content .card h3 {
-  margin: 0 0 12px;
-  font-size: 1.2rem;
-  line-height: 1.4;
-  letter-spacing: -0.015em;
+/* Keyboard focus on the complete card */
+.card-link:focus-visible {
+  color: var(--focus-text);
+  background: var(--focus-background);
+  outline: 2px solid var(--focus-text);
+  outline-offset: 0;
+  box-shadow: 0 4px 0 var(--focus-text);
+  border-radius: 0;
 }
 
-.card a {
-  font-weight: 700;
+/* Maintain contrast for all card content during focus */
+.card-link:focus-visible :is(.card-topic, .card-date, h2, p) {
+  color: var(--focus-text);
+}
+
+/* Avoid an additional underline on focused headings */
+.card-link:focus-visible h2 {
+  text-decoration: none;
 }
 
 /* ========================================
@@ -427,25 +775,10 @@ a:focus-visible {
 }
 
 /* Focus overrides for links with existing underline styles */
-.nav nav a:focus-visible,
-.card h2 a:focus-visible,
-.card h3 a:focus-visible {
+.nav nav a:focus-visible {
   color: var(--focus-text);
   background-color: var(--focus-background);
   text-decoration: none;
-  text-decoration-line: none;
-}
-
-/* Preserve the same appearance when focused and hovered */
-.card h2 a:hover:focus-visible,
-.card h3 a:hover:focus-visible {
-  text-decoration: none;
-}
-
-/* Clean focus for linked card headings */
-.card h2 a,
-.card h3 a {
-  display: inline-block;
 }
 
 /* Clear hover feedback */
@@ -639,6 +972,53 @@ td {
 
   .page-content {
     padding-top: 30px;
+  }
+
+  /* Homepage mobile layout */
+  .home-paths {
+    grid-template-columns: 1fr;
+  }
+
+  .home-path {
+    padding: 1.5rem;
+  }
+
+  .home-intro {
+    margin-bottom: 2.5rem;
+  }
+}
+
+/* Homepage introduction with portrait */
+@media (min-width: 800px) {
+  .home-intro--with-portrait {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
+  }
+}
+
+/* Subtle interaction for hover-capable devices */
+@media (hover: hover) {
+  .home-path:hover:not(:focus-visible) {
+    background: var(--paper);
+    transform: translateY(-3px);
+  }
+  /* Collection cards: pointer hover feedback */
+  .card:hover {
+    border-color: var(--accent);
+  }
+
+  .card-link:hover:not(:focus-visible) {
+    background: var(--paper);
+  }
+
+  .card-link:hover:not(:focus-visible) h2 {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .home-path {
+    transition: none;
   }
 }
 

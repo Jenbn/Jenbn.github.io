@@ -2,6 +2,7 @@
 layout: article
 title: "Measuring What Matters in Platform Teams"
 summary: "Exploring platform success through support patterns, self-service usage and developer feedback."
+topic: "Platform Metrics · Developer Experience"
 permalink: /case-studies/platform-success-metrics/
 order: 3
 ---
@@ -51,9 +52,9 @@ I regularly reviewed ticket classifications and created an eazyBI report showing
 
 Several patterns emerged:
 
-- Some teams were unaware that they should use the relevant self-service pipeline to obtain production database access rather than requesting it directly from the Platform Team.
-- Teams frequently requested assistance with their own CI/CD pipelines, even though operating those pipelines was their responsibility under our shared responsibility model.
-- Questions about database provisioning, AWS services and database queries appeared repeatedly.
+* Some teams were unaware that they should use the relevant self-service pipeline to obtain production database access rather than requesting it directly from the Platform Team.
+* Teams frequently requested assistance with their own CI/CD pipelines, even though operating those pipelines was their responsibility under our shared responsibility model.
+* Questions about database provisioning, AWS services and database queries appeared repeatedly.
 
 #### Improving Documentation and Communication
 
@@ -61,9 +62,9 @@ These findings highlighted opportunities to improve communication and make exist
 
 I took several actions:
 
-- Updated FAQ answers to address recurring questions and shared relevant documentation links in Slack.
-- Reorganised Confluence documentation by archiving outdated content, separating internal technical guidance from user-facing information and making frequently needed information more prominent.
-- Co-presented a project-wide technical huddle explaining where to find documentation, when to contact the Platform Team and what to check before raising a support ticket.
+* Updated FAQ answers to address recurring questions and shared relevant documentation links in Slack.
+* Reorganised Confluence documentation by archiving outdated content, separating internal technical guidance from user-facing information and making frequently needed information more prominent.
+* Co-presented a project-wide technical huddle explaining where to find documentation, when to contact the Platform Team and what to check before raising a support ticket.
 
 #### Understanding the Causes Behind Support Requests
 
@@ -149,8 +150,8 @@ Beyond the metrics I was already working with, I considered additional ways to e
 
 I considered two approaches to better understand support trends:
 
-- **After feature releases:** Compare release dates with the volume and categories of subsequent support tickets to identify unexpected issues or areas requiring better guidance.
-- **After documentation updates and technical huddles:** Compare recurring support questions before and after improvements to FAQs, documentation or knowledge-sharing sessions.
+* **After feature releases:** Compare release dates with the volume and categories of subsequent support tickets to identify unexpected issues or areas requiring better guidance.
+* **After documentation updates and technical huddles:** Compare recurring support questions before and after improvements to FAQs, documentation or knowledge-sharing sessions.
 
 However, fewer tickets wouldn't automatically indicate a better experience. Teams might be unaware of a feature, find workarounds or stop reporting problems.
 

@@ -2,6 +2,7 @@
 layout: article
 title: "Your Developers Are Users Too: What I Learned as a BA in a Platform Team"
 summary: "Reflections on product thinking, self-service and developer experience from both sides of an internal platform."
+topic: "Platform as a Product"
 date: 2026-11-27
 permalink: /ideas-and-insights/platform-as-a-product/
 ---
