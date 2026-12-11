@@ -1,4 +1,12 @@
 # macOS system files 
 .DS_Store
 **/.DS_Store
-_site/**
+
+# Jekyll generated files
+_site/
+.jekyll-cache/
+.jekyll-metadata
+
+# Local development
+.bundle/
+
