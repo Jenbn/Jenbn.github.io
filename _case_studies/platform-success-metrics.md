@@ -10,8 +10,6 @@ order: 3
 
 # Measuring What Matters in Platform Teams
 
-*Platform Teams · Developer Experience · Product Thinking · Metrics*
-
 ## On this page
 {: .no_toc .toc-inline-title }
 

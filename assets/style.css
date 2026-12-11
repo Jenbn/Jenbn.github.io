@@ -236,8 +236,26 @@ p {
 
 /* About-specific highlight */
 .about-highlight {
+  clear: both;
   margin: 2rem 0;
   font-weight: 600;
+}
+
+/* About page circular portrait */
+.about-portrait {
+  float: right;
+  width: min(220px, 35%);
+  margin: 0.25rem 0 1.5rem 2rem;
+}
+
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 45%;
+  border-radius: 50%;
 }
 
 /* Highlighted editorial quotation */
@@ -861,6 +879,22 @@ a:hover {
   color: #fff;
 }
 
+/* External-link indicator within long-form content */
+.article-body a.external-link::after {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.25em;
+  vertical-align: baseline;
+
+  background-color: currentColor;
+
+  -webkit-mask: url("/assets/icons/external-link.svg") no-repeat center /
+    contain;
+  mask: url("/assets/icons/external-link.svg") no-repeat center / contain;
+}
+
 /* ========================================
    6. Tables and code
    ======================================== */
@@ -1072,6 +1106,12 @@ td {
 
   .home-intro {
     margin-bottom: 2.5rem;
+  }
+
+  .about-portrait {
+    float: none;
+    width: min(220px, 65%);
+    margin: 0 auto 1.5rem;
   }
 }
 

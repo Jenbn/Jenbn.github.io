@@ -6,6 +6,15 @@ permalink: /about/
 
 # A Little About Me
 
+<figure class="about-portrait">
+  <img
+    src="{{ '/assets/images/jeni-sailing-profile.webp' | relative_url }}"
+    alt="Jeni sailing a boat in Lanzarote"
+    width="220"
+    height="220"
+  >
+</figure>
+
 I'm curious by nature, a question-asker at heart, and someone who enjoys figuring out how things work—especially when there's a tricky problem to sort out.
 
 I'm a **Technical Business Analyst with a background in QA**, particularly interested in product thinking, developer experience and internal platforms.

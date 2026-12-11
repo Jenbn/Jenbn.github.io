@@ -10,8 +10,6 @@ order: 2
 
 # From Flow Metrics to Better Planning
 
-*Technical Business Analysis · Platform Teams · Delivery Predictability · Retrospective Forecasting*
-
 ## On this page
 {: .no_toc .toc-inline-title }
 

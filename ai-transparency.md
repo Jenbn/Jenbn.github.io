@@ -7,7 +7,7 @@ permalink: /ai-transparency/
 # AI Use & Transparency
 
 I use AI tools as part of my learning and creative process,
-including brainstorming ideas, reviewing writing, exploring
+including brainstorming ideas, reviewing my writings, exploring
 technical concepts and supporting website development.
 
 The professional experiences, projects and reflections shared

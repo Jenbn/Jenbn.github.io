@@ -9,8 +9,6 @@ order: 1
 
 # Understanding Users Before Migrating Secrets
 
-*Technical Business Analysis · User Research · Platform Teams*
-
 ## On this page
 {: .no_toc .toc-inline-title }
 

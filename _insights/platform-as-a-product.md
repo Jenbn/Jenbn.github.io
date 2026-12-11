@@ -10,8 +10,6 @@ permalink: /ideas-and-insights/platform-as-a-product/
 
 # Your Developers Are Users Too: What I Learned as a BA in a Platform Team
 
-*Reflections on product thinking, self-service and developer experience from both sides of an internal platform.*
-
 <p class="article-intro">
   I used to think of platform teams mainly as the people
   you contacted when something went wrong. Working as a BA
