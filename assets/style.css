@@ -281,16 +281,6 @@ p {
   max-width: 72ch;
 }
 
-/* --- Expandable disclosures --- */
-/* Expandable case-study sections */
-.case-disclosure {
-  min-width: 0;
-  margin: 1rem 0 2rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow-wrap: anywhere;
-}
-
 /* --- Article sidebar and table of contents --- */
 /* Sidebar is only displayed when JavaScript
    has successfully activated the desktop TOC */
@@ -1218,5 +1208,13 @@ td {
 
   .toc-enhanced .toc-inline-title {
     display: none;
+  }
+}
+
+/* --- Windows High Contrast Mode --- */
+@media (forced-colors: active) {
+  a:focus-visible {
+    outline: 2px solid Highlight !important;
+    outline-offset: 3px;
   }
 }
