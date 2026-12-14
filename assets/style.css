@@ -101,6 +101,70 @@ a {
   text-underline-offset: 7px;
 }
 
+/* --- Site footer --- */
+
+/* Full-width footer divider */
+.site-footer {
+  border-top: 1px solid var(--line);
+}
+
+/* Footer content aligned to the site container */
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 28px 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* Social profile links */
+.footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-links svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Footer information and transparency link */
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.footer-meta a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
 /* --- Page layout & reading typography --- */
 .page-content {
   padding: 50px 0 76px;
@@ -217,185 +281,6 @@ p {
   max-width: 72ch;
 }
 
-/* --- Editorial highlights and portraits --- */
-/* Shared editorial highlights */
-.article-intro,
-.about-highlight {
-  max-width: 65ch;
-  padding-left: 1.5rem;
-  border-left: 4px solid var(--accent);
-  color: var(--ink);
-  line-height: 1.7;
-}
-
-/* Article-specific introduction */
-.article-intro {
-  margin: 2rem 0 2.5rem;
-  font-size: 1.15rem;
-  font-weight: 500;
-}
-
-/* About-specific highlight */
-.about-highlight {
-  clear: both;
-  margin: 2rem 0;
-  font-weight: 600;
-}
-
-/* About page circular portrait container */
-.about-portrait {
-  float: right;
-  width: min(220px, 35%);
-  margin: 0.25rem 0 1.5rem 2rem;
-}
-
-/* Highlighted editorial quotation */
-.article-pullquote {
-  max-width: 65ch;
-  margin: 2.5rem 0;
-  padding: 1.5rem 2rem;
-  background: var(--wash);
-}
-
-.article-pullquote p {
-  margin: 0;
-  color: var(--ink);
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
-  font-weight: 600;
-  font-style: italic;
-  line-height: 1.5;
-}
-
-/* --- Article content and lists --- */
-/* Paragraph spacing */
-.article-body > p {
-  margin-top: 0;
-  margin-bottom: 1.25rem;
-}
-
-.article-body > h1 {
-  max-width: 22ch;
-}
-
-/* List spacing and indentation */
-.article-body > ul:not(#markdown-toc),
-.article-body > ol:not(#markdown-toc, .case-steps) {
-  padding-left: 1.25rem;
-  margin-top: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-/* Space between list items */
-.article-body > ul:not(#markdown-toc) li + li,
-.article-body > ol:not(#markdown-toc, .case-steps) li + li {
-  margin-top: 0.4rem;
-}
-
-/* --- Case-study components --- */
-/* Discovery facts */
-.case-facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
-  gap: 1rem;
-  margin: 2rem 0;
-}
-
-.case-fact {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.5rem;
-  background: var(--wash);
-  border-radius: 6px;
-}
-
-.case-fact dt {
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.case-fact dd {
-  margin: 0;
-  color: var(--ink);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-/* Challenge, contribution and result */
-.case-overview {
-  display: grid;
-  gap: 1.25rem;
-  margin: 2rem 0;
-  padding-left: 1.5rem;
-  border-left: 4px solid var(--accent);
-}
-
-.case-overview dt {
-  margin-bottom: 0.5rem;
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.case-overview dd {
-  margin: 0;
-  max-width: 66ch;
-  color: var(--ink);
-}
-
-/* Research-to-planning steps */
-.case-steps {
-  max-width: 72ch;
-  margin: 1.5rem 0 2rem;
-  padding-left: 1.75rem;
-}
-
-.case-steps li {
-  padding-left: 0.5rem;
-}
-
-.case-steps li + li {
-  margin-top: 1rem;
-}
-
-.case-steps li::marker {
-  color: var(--accent);
-  font-weight: 700;
-}
-
-/* Story-mapping process */
-.case-process li {
-  padding: 1rem 1.25rem;
-  background: var(--wash);
-  border-radius: 6px;
-}
-
-/* Planned release strategy */
-.case-releases {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 1rem;
-  margin: 1.5rem 0 2rem;
-}
-
-.case-releases > div {
-  min-width: 0;
-  padding: 1.5rem;
-  background: var(--wash);
-  border-radius: 6px;
-}
-
-.case-releases dt {
-  margin-bottom: 0.75rem;
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.case-releases dd {
-  margin: 0;
-  color: var(--ink);
-}
-
 /* --- Expandable disclosures --- */
 /* Expandable case-study sections */
 .case-disclosure {
@@ -404,39 +289,6 @@ p {
   border: 1px solid var(--line);
   border-radius: 8px;
   overflow-wrap: anywhere;
-}
-
-/* Native disclosure control */
-.case-disclosure > summary {
-  padding: 1rem 1.25rem;
-  background: var(--wash);
-  color: var(--accent);
-  font-weight: 700;
-  cursor: pointer;
-  border-radius: 8px;
-}
-
-/* Keyboard focus */
-.case-disclosure > summary:focus-visible {
-  color: var(--focus-text);
-  background: var(--focus-background);
-  outline: 3px solid var(--focus-text);
-  outline-offset: 2px;
-}
-
-/* Space around expanded content */
-.case-disclosure[open] {
-  padding-bottom: 1.25rem;
-}
-
-.case-disclosure[open] > summary {
-  margin-bottom: 1.25rem;
-}
-
-/* Expanded content spacing */
-.case-disclosure > :not(summary) {
-  margin-left: 1.25rem;
-  margin-right: 1.25rem;
 }
 
 /* --- Article sidebar and table of contents --- */
@@ -719,6 +571,221 @@ p {
   fill: var(--focus-text);
 }
 
+/* ========================================
+   5. Articles and case studies
+   ======================================== */
+
+/* --- Editorial highlights and portraits --- */
+
+/* Shared editorial highlights */
+.article-intro,
+.about-highlight {
+  max-width: 65ch;
+  padding-left: 1.5rem;
+  border-left: 4px solid var(--accent);
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+/* Article-specific introduction */
+.article-intro {
+  margin: 2rem 0 2.5rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+/* About-specific highlight */
+.about-highlight {
+  clear: both;
+  margin: 2rem 0;
+  font-weight: 600;
+}
+
+/* About page circular portrait container */
+.about-portrait {
+  float: right;
+  width: min(220px, 35%);
+  margin: 0.25rem 0 1.5rem 2rem;
+}
+
+/* Highlighted editorial quotation */
+.article-pullquote {
+  max-width: 65ch;
+  margin: 2.5rem 0;
+  padding: 1.5rem 2rem;
+  background: var(--wash);
+}
+
+.article-pullquote p {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-weight: 600;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* --- Article content and lists --- */
+
+/* Paragraph spacing */
+.article-body > p {
+  margin-top: 0;
+  margin-bottom: 1.25rem;
+}
+
+.article-body > h1 {
+  max-width: 22ch;
+}
+
+/* List spacing and indentation */
+.article-body > ul:not(#markdown-toc),
+.article-body > ol:not(#markdown-toc, .case-steps) {
+  padding-left: 1.25rem;
+  margin-top: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Space between list items */
+.article-body > ul:not(#markdown-toc) li + li,
+.article-body > ol:not(#markdown-toc, .case-steps) li + li {
+  margin-top: 0.4rem;
+}
+/* --- Blockquotes --- */
+blockquote {
+  border-left: 4px solid var(--accent);
+  margin-left: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+/* --- Case-study components --- */
+
+/* Discovery facts */
+.case-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.case-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--wash);
+  border-radius: 6px;
+}
+
+.case-fact dt {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.case-fact dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Challenge, contribution and result */
+.case-overview {
+  display: grid;
+  gap: 1.25rem;
+  margin: 2rem 0;
+  padding-left: 1.5rem;
+  border-left: 4px solid var(--accent);
+}
+
+.case-overview dt {
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.case-overview dd {
+  margin: 0;
+  max-width: 66ch;
+  color: var(--ink);
+}
+
+/* Research-to-planning steps */
+.case-steps {
+  max-width: 72ch;
+  margin: 1.5rem 0 2rem;
+  padding-left: 1.75rem;
+}
+
+.case-steps li {
+  padding-left: 0.5rem;
+}
+
+.case-steps li + li {
+  margin-top: 1rem;
+}
+
+.case-steps li::marker {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Story-mapping process */
+.case-process li {
+  padding: 1rem 1.25rem;
+  background: var(--wash);
+  border-radius: 6px;
+}
+
+/* Planned release strategy */
+.case-releases {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.case-releases > div {
+  min-width: 0;
+  padding: 1.5rem;
+  background: var(--wash);
+  border-radius: 6px;
+}
+
+.case-releases dt {
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.case-releases dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+/* --- Article-specific links --- */
+
+/* External-link indicator within long-form content */
+.article-body a.external-link::after {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 0.25em;
+  vertical-align: baseline;
+
+  background-color: currentColor;
+
+  -webkit-mask: url("/assets/icons/external-link.svg") no-repeat center /
+    contain;
+  mask: url("/assets/icons/external-link.svg") no-repeat center / contain;
+}
+
+/* ========================================
+   6. Reusable components: cards, buttons and disclosures
+   ======================================== */
+
 /* --- Collection cards --- */
 
 /* Responsive card grid */
@@ -783,7 +850,7 @@ p {
   line-height: 1.65;
 }
 
-/* --- Collection card a11y --- */
+/* --- Collection card accessibility --- */
 
 /* Keyboard focus on the complete card */
 .card-link:focus-visible {
@@ -805,27 +872,53 @@ p {
   text-decoration: none;
 }
 
-/* ========================================
-   5. Articles and case studies
-   ======================================== */
+/* --- Expandable disclosures --- */
 
-/* ========================================
-   6. Reusable components: cards, buttons and disclosures
-   ======================================== */
+/* Expandable case-study sections */
+.case-disclosure {
+  min-width: 0;
+  margin: 1rem 0 2rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
 
-/* ========================================
-   7. Tables, code and charts
-   ======================================== */
+/* Native disclosure control */
+.case-disclosure > summary {
+  padding: 1rem 1.25rem;
+  background: var(--wash);
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 8px;
+}
 
-/* ========================================
-   8. Responsive adjustments
-   ======================================== */
+/* Keyboard focus */
+.case-disclosure > summary:focus-visible {
+  color: var(--focus-text);
+  background: var(--focus-background);
+  outline: 3px solid var(--focus-text);
+  outline-offset: 2px;
+}
 
-/* ========================================
-   5. Buttons and links
-   ======================================== */
-/* .button-link */
+/* Space around expanded content */
+.case-disclosure[open] {
+  padding-bottom: 1.25rem;
+}
 
+.case-disclosure[open] > summary {
+  margin-bottom: 1.25rem;
+}
+
+/* Expanded content spacing */
+.case-disclosure > :not(summary) {
+  margin-left: 1.25rem;
+  margin-right: 1.25rem;
+}
+
+/* --- Buttons and article navigation --- */
+
+/* Primary button */
 .button-link {
   display: inline-block;
   background: var(--accent);
@@ -861,6 +954,8 @@ p {
   border: 2px solid var(--accent);
 }
 
+/* --- Shared link interactions and accessibility --- */
+
 /* Shared keyboard focus: GOV.UK-inspired */
 a:focus-visible {
   color: var(--focus-text);
@@ -890,32 +985,13 @@ a:hover {
   color: #fff;
 }
 
-/* External-link indicator within long-form content */
-.article-body a.external-link::after {
-  content: "";
-  display: inline-block;
-  width: 0.8em;
-  height: 0.8em;
-  margin-left: 0.25em;
-  vertical-align: baseline;
-
-  background-color: currentColor;
-
-  -webkit-mask: url("/assets/icons/external-link.svg") no-repeat center /
-    contain;
-  mask: url("/assets/icons/external-link.svg") no-repeat center / contain;
-}
-
 /* ========================================
-   6. Tables and code
+   7. Tables, code and charts
    ======================================== */
 
-blockquote {
-  border-left: 4px solid var(--accent);
-  margin-left: 0;
-  padding-left: 18px;
-  color: var(--muted);
-}
+/* --- Code and preformatted content --- */
+
+/* Inline code */
 code {
   background: var(--wash);
   border-radius: 4px;
@@ -932,12 +1008,14 @@ pre {
   line-height: 1.5;
 }
 
+/* Remove inline-code styling within code blocks */
 pre code {
   padding: 0;
   background: transparent;
 }
 
-/* Tables */
+/* --- Tables --- */
+
 table {
   border-collapse: collapse;
   width: 100%;
@@ -953,7 +1031,9 @@ td {
   overflow-wrap: anywhere;
 }
 
-/* Responsive data tables */
+/* --- Responsive data tables --- */
+
+/* Horizontal scrolling for wide tables */
 .table-scroll {
   max-width: 100%;
   overflow-x: auto;
@@ -980,11 +1060,13 @@ td {
   word-break: normal;
 }
 
+/* Visible keyboard focus for scrollable tables */
 .table-scroll:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
+/* Instructions for horizontally scrollable tables */
 .table-scroll-hint {
   font-size: 0.875rem;
   color: var(--muted);
@@ -996,9 +1078,8 @@ td {
   display: none;
 }
 
-/* ========================================
-   7. Charts and figures
-   ======================================== */
+/* --- Charts and figures --- */
+
 .chart-image {
   display: block;
   width: 100%;
@@ -1018,80 +1099,18 @@ td {
 }
 
 /* ========================================
-   8. Footer
+   8. Responsive adjustments
    ======================================== */
 
-/* Full-width footer divider */
-.site-footer {
-  border-top: 1px solid var(--line);
-}
+/* --- Mobile layout --- */
 
-/* Footer content aligned to the site container */
-.footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  padding: 28px 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.footer p {
-  margin: 0;
-}
-
-/* Social profile links */
-.footer-links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.footer-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.footer-links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.footer-links svg {
-  display: block;
-  flex-shrink: 0;
-}
-
-/* Footer information and transparency link */
-.footer-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-}
-
-.footer-meta a {
-  color: var(--accent);
-  text-underline-offset: 3px;
-  font-weight: 600;
-}
-
-/* ========================================
-   9. Responsive adjustments
-   ======================================== */
-/* @media rules */
 @media (max-width: 680px) {
+  /* Collection cards */
   .cards {
     grid-template-columns: 1fr;
   }
 
+  /* Header navigation */
   .nav {
     padding: 14px 0;
   }
@@ -1102,11 +1121,12 @@ td {
     gap: 8px 18px;
   }
 
+  /* Page spacing */
   .page-content {
     padding-top: 30px;
   }
 
-  /* Homepage mobile layout */
+  /* Homepage navigation cards */
   .home-paths {
     grid-template-columns: 1fr;
   }
@@ -1115,10 +1135,12 @@ td {
     padding: 1.5rem;
   }
 
+  /* Homepage introduction */
   .home-intro {
     margin-bottom: 2.5rem;
   }
 
+  /* About page portrait */
   .about-portrait {
     float: none;
     width: min(220px, 65%);
@@ -1126,20 +1148,25 @@ td {
   }
 }
 
-/* Homepage introduction with portrait */
+/* --- Homepage portrait layout --- */
+
 @media (min-width: 800px) {
   .home-intro--with-portrait {
     grid-template-columns: minmax(0, 1fr) minmax(0, 260px);
   }
 }
 
-/* Subtle interaction for hover-capable devices */
+/* --- Hover interactions --- */
+
+/* Apply hover effects only on hover-capable devices */
 @media (hover: hover) {
+  /* Homepage navigation cards */
   .home-path:hover:not(:focus-visible) {
     background: var(--paper);
     transform: translateY(-3px);
   }
-  /* Collection cards: pointer hover feedback */
+
+  /* Collection cards */
   .card:hover {
     border-color: var(--accent);
   }
@@ -1152,20 +1179,25 @@ td {
     text-decoration-thickness: 2px;
   }
 
+  /* Secondary article navigation */
   .article-navigation .article-nav-back:hover:not(:focus-visible) {
     background: var(--wash);
     color: var(--accent);
   }
 }
 
-/* Respect reduced-motion preferences */
+/* --- Reduced motion --- */
+
+/* Respect user preferences for reduced animation */
 @media (prefers-reduced-motion: reduce) {
   .home-path {
     transition: none;
   }
 }
 
-/* Desktop article layout with sticky TOC */
+/* --- Desktop article layout --- */
+
+/* Sticky table of contents on larger screens */
 @media (min-width: 1100px) {
   .toc-enhanced .article-layout {
     display: grid;
