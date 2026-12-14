@@ -1,7 +1,8 @@
 /* ========================================
-   Self-hosted font
+   1. Design tokens & fonts
    ======================================== */
 
+/* --- Self-hosted font --- */
 @font-face {
   font-family: "Lexend";
   src: url("fonts/lexend-latin-wght-normal.woff2") format("woff2");
@@ -10,10 +11,7 @@
   font-display: swap;
 }
 
-/* ========================================
-   1. Theme variables
-   ======================================== */
-
+/* --- Colours & focus variables--- */
 :root {
   color-scheme: light;
 
@@ -23,17 +21,15 @@
   --line: #d8d0c6;
   --wash: #f1ece5;
   --paper: #faf8f4;
-
   /* Focus colours for keyboard navigation */
   --focus-background: #ffdd00;
   --focus-text: #0b0c0c;
 }
 
 /* ========================================
-   2. Global styles and typography
+   2. Global Typography & A11y
    ======================================== */
-/* body, headings, paragraphs, links */
-
+/* body, headings, paragraphs, global links */
 * {
   box-sizing: border-box;
 }
@@ -56,9 +52,10 @@ a {
 }
 
 /* ========================================
-   3. Layout and navigation
+   3. Site layout and article components
    ======================================== */
 
+/* --- Site container and header navigation--- */
 .container {
   width: min(100% - 40px, 980px);
   margin-inline: auto;
@@ -69,7 +66,7 @@ a {
   border-bottom: 1px solid var(--line);
 }
 
-/* Header content remains aligned to the site container */
+/* Header content aligned to the site container */
 .nav {
   display: flex;
   justify-content: center;
@@ -104,23 +101,27 @@ a {
   text-underline-offset: 7px;
 }
 
+/* --- Page layout & reading typography --- */
 .page-content {
   padding: 50px 0 76px;
   min-height: 70vh;
 }
+
 h1,
 h2,
 h3 {
   line-height: 1.23;
   letter-spacing: -0.025em;
 }
+
 h1 {
   font-size: clamp(2rem, 4vw, 3.1rem);
 }
+
 h2 {
   font-size: 1.5rem;
-  margin-top: 2.5rem;
 }
+
 p {
   max-width: 76ch;
 }
@@ -154,7 +155,7 @@ p {
   width: min(100% - 40px, 1240px);
 }
 
-/* Breadcrumb navigation */
+/* --- Breadcrumb navigation --- */
 .breadcrumbs {
   margin-bottom: 2rem;
   font-size: 0.875rem;
@@ -197,8 +198,7 @@ p {
   font-weight: 600;
 }
 
-/* Article layout and sticky TOC */
-
+/* --- Article reading layout --- */
 /* Default: single-column reading layout */
 .article-layout {
   max-width: 900px;
@@ -217,6 +217,7 @@ p {
   max-width: 72ch;
 }
 
+/* --- Editorial highlights and portraits --- */
 /* Shared editorial highlights */
 .article-intro,
 .about-highlight {
@@ -241,21 +242,11 @@ p {
   font-weight: 600;
 }
 
-/* About page circular portrait */
+/* About page circular portrait container */
 .about-portrait {
   float: right;
   width: min(220px, 35%);
   margin: 0.25rem 0 1.5rem 2rem;
-}
-
-.about-portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: cover;
-  object-position: center 45%;
-  border-radius: 50%;
 }
 
 /* Highlighted editorial quotation */
@@ -275,6 +266,7 @@ p {
   line-height: 1.5;
 }
 
+/* --- Article content and lists --- */
 /* Paragraph spacing */
 .article-body > p {
   margin-top: 0;
@@ -299,8 +291,7 @@ p {
   margin-top: 0.4rem;
 }
 
-/* Case-study components */
-
+/* --- Case-study components --- */
 /* Discovery facts */
 .case-facts {
   display: grid;
@@ -405,11 +396,14 @@ p {
   color: var(--ink);
 }
 
+/* --- Expandable disclosures --- */
 /* Expandable case-study sections */
 .case-disclosure {
+  min-width: 0;
   margin: 1rem 0 2rem;
   border: 1px solid var(--line);
   border-radius: 8px;
+  overflow-wrap: anywhere;
 }
 
 /* Native disclosure control */
@@ -445,12 +439,7 @@ p {
   margin-right: 1.25rem;
 }
 
-/* Prevent unnecessary horizontal overflow */
-.case-disclosure {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
+/* --- Article sidebar and table of contents --- */
 /* Sidebar is only displayed when JavaScript
    has successfully activated the desktop TOC */
 .article-sidebar {
@@ -507,7 +496,7 @@ p {
   box-shadow: 0 4px 0 var(--focus-text);
 }
 
-/* Table of contents */
+/* Inline table of contents */
 #markdown-toc {
   background: var(--wash);
   border: 1px solid var(--line);
@@ -527,7 +516,7 @@ p {
   color: var(--accent);
   text-underline-offset: 3px;
 }
-
+/* --- Skip navigation & a11y --- */
 /* Skip link: hidden until keyboard focus */
 .skip-link {
   position: fixed;
@@ -560,17 +549,16 @@ p {
 /* ========================================
    4. Homepage and cards
    ======================================== */
-/* Shared introductory text */
+
+/* --- Homepage introduction and typography ---*/
+
+/* Small introductory label */
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.78rem;
   font-weight: 750;
   color: var(--accent);
-}
-.lead {
-  font-size: 1.16rem;
-  color: var(--muted);
 }
 
 /* Homepage introduction */
@@ -607,7 +595,9 @@ p {
   max-width: 66ch;
 }
 
-/* Optional circular portrait */
+/* --- Circular portraits --- */
+
+/* Homepage portrait container */
 .home-portrait {
   margin: 0;
   width: 100%;
@@ -615,7 +605,9 @@ p {
   justify-self: center;
 }
 
-.home-portrait img {
+/* Shared circular image styling */
+.home-portrait img,
+.about-portrait img {
   display: block;
   width: 100%;
   height: auto;
@@ -624,6 +616,8 @@ p {
   object-position: center 45%;
   border-radius: 50%;
 }
+
+/* --- Homepage navigation cards --- */
 
 /* Homepage section navigation */
 .home-explore {
@@ -637,6 +631,7 @@ p {
   margin-top: 1.5rem;
 }
 
+/* Entire navigation card is clickable */
 .home-path {
   display: flex;
   flex-direction: column;
@@ -677,7 +672,7 @@ p {
   stroke: none;
 }
 
-/* Navigation panel content */
+/* Navigation card content */
 .home-path h3 {
   margin: 0;
   color: var(--ink);
@@ -696,7 +691,7 @@ p {
   text-underline-offset: 4px;
 }
 
-/* Keyboard focus for entire navigation panel */
+/* Keyboard focus for the entire navigation card */
 .home-path:focus-visible {
   color: var(--focus-text);
   background: var(--focus-background);
@@ -724,11 +719,9 @@ p {
   fill: var(--focus-text);
 }
 
-/* ========================================
-   Collection cards
-   ======================================== */
+/* --- Collection cards --- */
 
-/* Card grid */
+/* Responsive card grid */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
@@ -790,6 +783,8 @@ p {
   line-height: 1.65;
 }
 
+/* --- Collection card a11y --- */
+
 /* Keyboard focus on the complete card */
 .card-link:focus-visible {
   color: var(--focus-text);
@@ -809,6 +804,22 @@ p {
 .card-link:focus-visible h2 {
   text-decoration: none;
 }
+
+/* ========================================
+   5. Articles and case studies
+   ======================================== */
+
+/* ========================================
+   6. Reusable components: cards, buttons and disclosures
+   ======================================== */
+
+/* ========================================
+   7. Tables, code and charts
+   ======================================== */
+
+/* ========================================
+   8. Responsive adjustments
+   ======================================== */
 
 /* ========================================
    5. Buttons and links
@@ -1139,6 +1150,11 @@ td {
 
   .card-link:hover:not(:focus-visible) h2 {
     text-decoration-thickness: 2px;
+  }
+
+  .article-navigation .article-nav-back:hover:not(:focus-visible) {
+    background: var(--wash);
+    color: var(--accent);
   }
 }
 
