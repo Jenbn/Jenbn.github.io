@@ -214,6 +214,9 @@ Some of the measurement areas I considered included:
       aria-describedby="platform-metrics-hint">
 
     <table>
+      <caption>
+        Proposed measures for evaluating platform success
+      </caption>
 
       <thead>
         <tr>

@@ -757,7 +757,7 @@ blockquote {
 /* --- Article-specific links --- */
 
 /* External-link indicator within long-form content */
-.article-body a.external-link::after {
+.page-content a.external-link::after {
   content: "";
   display: inline-block;
   width: 0.8em;

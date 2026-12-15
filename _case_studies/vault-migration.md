@@ -168,6 +168,9 @@ The research revealed distinct usage patterns across the seven stakeholder group
       aria-describedby="vault-users-hint">
 
     <table>
+      <caption>
+        How stakeholder groups interacted with Vault
+      </caption>
 
       <thead>
         <tr>
@@ -212,6 +215,9 @@ The research revealed recurring challenges, differences in user workflows and as
       aria-describedby="vault-research-findings-hint">
 
     <table>
+      <caption>
+        Research findings and implications for migration planning
+      </caption>
 
       <thead>
         <tr>

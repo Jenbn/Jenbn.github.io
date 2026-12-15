@@ -239,6 +239,9 @@ My synthetic workbook contains **four PIs of six two-week sprints**. Sprints **1
       aria-describedby="how-many-forecast-hint">
 
     <table>
+      <caption>
+        Simulated completed items at different probability levels
+      </caption>
 
       <thead>
         <tr>
@@ -277,10 +280,19 @@ My synthetic workbook contains **four PIs of six two-week sprints**. Sprints **1
 
 **Visualisation:** Open the workbook's `Monte_Carlo_Snapshot` (fixed results) and `Monte_Carlo_How_Many` (live histogram and calculations).
 
-![Histogram of 1,000 simulated PIs, with completed work items most frequently between 52 and 56 and fewer outcomes at either extreme.]({{ '/assets/images/monte-carlo/how-many.png' | relative_url}}){: .chart-image }
-  <p class="figure-caption">
-      Figure 1 — Distribution of completed work items across 1,000 simulated six-sprint PIs using synthetic throughput data.
-  </p>
+<figure>
+  <img
+    class="chart-image"
+    src="{{ '/assets/images/monte-carlo/how-many.png' | relative_url }}"
+    alt="Histogram of 1,000 simulated PIs, with completed work items most frequently between 52 and 56 and fewer outcomes at either extreme."
+    width="850"
+    height="500">
+
+  <figcaption class="figure-caption">
+    Figure 1 — Distribution of completed work items across
+    1,000 simulated six-sprint PIs using synthetic throughput data.
+  </figcaption>
+</figure>
 
 ### When? — A backlog of 60 items
 
@@ -296,6 +308,9 @@ My synthetic workbook contains **four PIs of six two-week sprints**. Sprints **1
       aria-describedby="when-forecast-hint">
 
     <table>
+      <caption>
+        Simulated probability of completing 60 items by sprint
+      </caption>
 
       <thead>
         <tr>
@@ -333,10 +348,19 @@ My synthetic workbook contains **four PIs of six two-week sprints**. Sprints **1
 
 **Visualisation:** See `Monte_Carlo_When` for the cumulative completion-probability chart and sprint-by-sprint calculations.
 
-![Line chart of simulated completion probability for a 60-item backlog, rising from 2.9% at Sprint 6 to 85.1% at Sprint 7 and 99.9% at Sprint 8.]({{ '/assets/images/monte-carlo/when.png' | relative_url }}){: .chart-image }
-  <p class="figure-caption">
-      Figure 2 — Cumulative simulated probability of completing a 60-item backlog across successive sprints.
-  </p>
+<figure>
+  <img
+    class="chart-image"
+    src="{{ '/assets/images/monte-carlo/when.png' | relative_url }}"
+    alt="Line chart of simulated completion probability for a 60-item backlog, rising from 2.9% at Sprint 6 to 85.1% at Sprint 7 and 99.9% at Sprint 8."
+    width="850"
+    height="500">
+
+  <figcaption class="figure-caption">
+    Figure 2 — Cumulative simulated probability of
+    completing a 60-item backlog across successive sprints.
+  </figcaption>
+</figure>
 
 ### How I'd apply this in planning
 

@@ -19,10 +19,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // Apply security and privacy protections.
     link.relList.add("noopener", "noreferrer");
 
-    // Add a subtle visual indicator to external links
-    // within article and case-study content.
-    if (link.closest(".article-body")) {
-        link.classList.add("external-link");
+    // Show the external-link icon within main page content.
+    if (link.closest(".page-content")) {
+      link.classList.add("external-link");
     }
 
     // Announce the behaviour to assistive technologies.

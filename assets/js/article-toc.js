@@ -22,6 +22,17 @@ document.addEventListener("DOMContentLoaded", () => {
       return heading ? { link, heading } : null;
     })
     .filter(Boolean);
+  
+  // Open the disclosure belonging to a selected TOC section.
+  sections.forEach(({ link, heading }) => {
+    link.addEventListener("click", () => {
+      const disclosure = heading.nextElementSibling;
+
+      if (disclosure?.matches("details.case-disclosure")) {
+        disclosure.open = true;
+      }
+    });
+  });
 
   // Highlight exactly one TOC link.
   function setActiveSection(current) {
@@ -59,9 +70,19 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Determine the current section from scroll position.
+  
   function sectionFromScroll() {
     const readingPosition = window.innerHeight * 0.25;
     let current = sections[0] ?? null;
+
+    // At the document bottom, select the final section.
+    const atBottom =
+      window.scrollY + window.innerHeight >=
+      document.documentElement.scrollHeight - 2;
+
+    if (atBottom && sections.length > 0) {
+      return sections[sections.length - 1];
+    }
 
     for (const section of sections) {
       if (
