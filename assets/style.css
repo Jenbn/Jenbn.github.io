@@ -702,10 +702,6 @@ blockquote {
   min-width: 0;
   max-width: 100%;
   margin: 2rem 0 2.5rem;
-  padding: 1rem;
-  background: var(--wash);
-  border: 1px solid var(--line);
-  border-radius: 10px;
 }
 
 .case-artifact img {
@@ -736,6 +732,14 @@ blockquote {
   width: fit-content;
   margin-top: 0.5rem;
   font-weight: 600;
+}
+
+/* Card presentation for featured requirements */
+.case-artifact--card {
+  padding: 1.5rem;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 10px;
 }
 
 /* Research-to-planning steps */
