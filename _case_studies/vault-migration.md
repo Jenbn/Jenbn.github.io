@@ -1,8 +1,8 @@
 ---
 layout: article
 title: "Understanding Users Before Migrating Secrets"
-summary: "How user research, story mapping and collaborative planning informed a migration from HashiCorp Vault to AWS Secrets Manager."
-topic: "User Research · Discovery"
+summary: "Led user interviews and facilitated story mapping to turn migration challenges into an agreed MVP and release plan."
+skills: "User research · Story mapping · MVP planning"
 permalink: /case-studies/vault-migration/
 order: 1
 ---
@@ -69,8 +69,30 @@ used the existing service before planning its replacement.
   </div>
 </dl>
 
-*These were discovery and planning outcomes, not measured
-migration or adoption results. I left before adoption began.*
+<figure class="case-artifact">
+  <img
+    src="{{ '/assets/case-study-artifacts/vault-migration/research-themes.svg' | relative_url }}"
+    alt="Six research themes identified during the Vault migration discovery: discoverability, ownership and duplication, access and administration, developer workflows, migration experience, and what worked well."
+    width="568"
+    height="615"
+    loading="lazy">
+
+  <figcaption>
+    <strong>Research themes overview.</strong>
+    A reconstructed summary of findings from 12 individual
+    interviews and one Platform Team group interview.
+    The UX designer led the initial synthesis, which
+    we reviewed together.
+
+    <a 
+      href="{{ '/assets/case-study-artifacts/vault-migration/research-themes.svg' | relative_url }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-describedby="external-link-hint">
+      View full-size research diagram↗
+    </a>
+  </figcaption>
+</figure>
 
 ## Context & Challenge
 
@@ -270,6 +292,43 @@ These findings represented users' experiences with our implementation, rather th
 
 ## From Research Findings to Migration Planning
 
+<figure class="case-artifact case-artifact--wide">
+  <img
+    src="{{ '/assets/case-study-artifacts/vault-migration/story-map-preview.png' | relative_url }}"
+    alt="Reconstructed Vault to AWS Secrets Manager story map. The top rows show user types, activities and narrative flow. Below, user stories are organised into two planned releases: an initial MVP and broader migration."
+    loading="lazy">
+
+  <figcaption>
+    <strong>Reconstructed user story map.</strong>
+    I prepared and facilitated a collaborative story-mapping
+    workshop with the Platform Team, connecting user needs,
+    activities and technical considerations.
+
+    <p>
+      The map helped us agree on two planned release slices:
+      an MVP focused on core workflows and pilot teams,
+      followed by broader migration, automation and
+      eventual Vault retirement.
+    </p>
+
+    <a
+      href="{{ '/assets/case-study-artifacts/vault-migration/story-map.pdf' | relative_url }}"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-describedby="external-link-hint">
+      Explore the full story map↗
+    </a>
+
+    <p>
+      <small>
+        Reconstructed and anonymised for portfolio purposes.
+        The release slices represent planning decisions,
+        not confirmed implementation outcomes.
+      </small>
+    </p>
+  </figcaption>
+</figure>
+
 <details class="case-disclosure" markdown="1">
 <summary>Explore story mapping and release planning</summary>
 
@@ -409,18 +468,94 @@ It also addressed findings related to ownership, permissions and developer workf
 
 ### Supporting Artifacts
 
-The following reconstructed and anonymised examples show
-how discovery findings were translated into migration planning.
-
-* **[Explore the reconstructed migration story map](https://github.com/Jenbn/technical-ba-platform-portfolio/tree/main/02-vault-to-aws-sm-migration/story-map)** — User activities, workshop structure, planned release slices and technical investigations.
+The following reconstructed and anonymised work-item examples
+illustrate how migration requirements were documented.
 
 * **[Review example migration work items and acceptance criteria](https://github.com/Jenbn/technical-ba-platform-portfolio/tree/main/02-vault-to-aws-sm-migration/work-items)** — Examples of a user story, technical spike, support ticket and bug.
 
-*These examples are reconstructed for portfolio purposes.
-They are not verbatim project records or evidence of
-completed implementation.*
-
 </details>
+
+<h3>From Planning to Actionable Requirements</h3>
+
+<section class="case-artifact" aria-labelledby="example-story-title">
+  <h4 id="example-story-title">
+    Example user story: Manage secret values
+  </h4>
+
+  <div class="case-user-story">
+    <p>
+      <strong>As a</strong> member of a stream-aligned team,
+    </p>
+    <p>
+      <strong>I want to</strong> manage authorised secret
+      values and versions,
+    </p>
+    <p>
+      <strong>So that</strong> my team can maintain credentials
+      without creating or deleting secret resources.
+    </p>
+  </div>
+
+  <p
+    class="table-scroll-hint"
+    id="story-ac-scroll-hint"
+    hidden>
+    ↔ Scroll horizontally to view all columns.
+  </p>
+
+  <div
+    class="table-scroll"
+    aria-label="Example user story acceptance criteria"
+    aria-describedby="story-ac-scroll-hint">
+
+    <table>
+      <caption>
+        Acceptance criteria
+      </caption>
+
+      <thead>
+        <tr>
+          <th scope="col">AC</th>
+          <th scope="col">Given</th>
+          <th scope="col">When</th>
+          <th scope="col">Then</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <th scope="row">Read values</th>
+          <td>I am authorised to read a secret</td>
+          <td>I request its current value through the AWS UI</td>
+          <td>I can view the secret value</td>
+        </tr>
+
+        <tr>
+          <th scope="row">Team access</th>
+          <td>A secret belongs to a team I am not authorised to access</td>
+          <td>I attempt to view or modify its value</td>
+          <td>Access is denied</td>
+        </tr>
+
+        <tr>
+          <th scope="row">Creation restriction</th>
+          <td>I have the human-user IAM role</td>
+          <td>I attempt to create a secret resource</td>
+          <td>The operation is denied</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>
+    <a
+      href="https://github.com/Jenbn/technical-ba-platform-portfolio/blob/main/02-vault-to-aws-sm-migration/work-items/examples/human-secret-value-access.md"
+      target="_blank"
+      rel="noopener noreferrer">
+      View complete user story and acceptance criteria
+    </a>
+  </p>
+</section>
 
 ## Outcomes & Reflections
 

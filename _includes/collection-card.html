@@ -23,5 +23,13 @@
     </h2>
 
     <p>{{ include.item.summary | escape }}</p>
+
+
+    {% if include.item.skills %}
+    <p class="card-skills">
+      <strong>Skills demonstrated:</strong>
+      {{ include.item.skills | escape }}
+    </p>
+    {% endif %}
   </a>
 </article>

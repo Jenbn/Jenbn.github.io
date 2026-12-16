@@ -1,0 +1,29 @@
+---
+config:
+  theme: base
+  themeVariables:
+    background: "#ffffff"
+    primaryTextColor: "#302b28"
+    textColor: "#302b28"
+    fontFamily: "Lexend, sans-serif"
+  block:
+    padding: 16
+---
+
+block-beta
+    columns 3
+
+    A["<b>Vault user research</b><br/>12 individual interviews<br/>1 Platform Team group interview"]:3
+    B["<b>Discoverability</b><br/>Secret paths were difficult to find"]
+    C["<b>Ownership & duplication</b><br/>Inconsistent copies caused errors"]
+    D["<b>Access & administration</b><br/>Unclear permissions and manual work"]
+
+    E["<b>Developer workflows</b><br/>Preserve CLI; improve CI/CD integration"]
+    F["<b>Migration experience</b><br/>Simpler access and controlled transition"]
+    G["<b>What worked well</b><br/>Straightforward access after authorisation"]
+
+    classDef heading fill:#f1ece5,stroke:#703529,color:#302b28,stroke-width:2px
+    classDef finding fill:#faf8f4,stroke:#bca99b,color:#302b28,stroke-width:1px
+
+    class A heading
+    class B,C,D,E,F,G finding

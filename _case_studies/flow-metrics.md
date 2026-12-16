@@ -1,8 +1,8 @@
 ---
 layout: article
 title: "From Flow Metrics to Better Planning"
-summary: "Using delivery metrics to understand bottlenecks, improve planning conversations and explore Monte Carlo forecasting with synthetic data."
-topic: "Delivery Metrics · Forecasting"
+summary: "Used delivery metrics to identify bottlenecks, support planning decisions and improve team workflows. Observed sprint spillover fell from approximately five to two items."
+skills: "Data analysis · Agile delivery · Process improvement"
 permalink: /case-studies/flow-metrics/
 order: 2
 ---

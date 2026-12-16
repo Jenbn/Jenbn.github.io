@@ -1,8 +1,8 @@
 ---
 layout: article
 title: "Measuring What Matters in Platform Teams"
-summary: "Exploring platform success through support patterns, self-service usage and developer feedback."
-topic: "Platform Metrics · Developer Experience"
+summary: "Combined support patterns, self-service usage and developer feedback to inform documentation improvements and platform product decisions."
+skills: "Product thinking · Developer experience · Prioritization"
 permalink: /case-studies/platform-success-metrics/
 order: 3
 ---

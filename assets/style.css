@@ -273,12 +273,13 @@ p {
   min-width: 0;
 }
 
-/* Consistent reading width for article content */
+/* Article content follows the available reading column */
 .article-body > p,
 .article-body > ul:not(#markdown-toc),
 .article-body > ol:not(#markdown-toc),
-.article-body > blockquote {
-  max-width: 72ch;
+.article-body > blockquote,
+.article-body .case-steps {
+  max-width: none;
 }
 
 /* --- Article sidebar and table of contents --- */
@@ -623,10 +624,6 @@ p {
   margin-bottom: 1.25rem;
 }
 
-.article-body > h1 {
-  max-width: 22ch;
-}
-
 /* List spacing and indentation */
 .article-body > ul:not(#markdown-toc),
 .article-body > ol:not(#markdown-toc, .case-steps) {
@@ -697,8 +694,48 @@ blockquote {
 
 .case-overview dd {
   margin: 0;
-  max-width: 66ch;
   color: var(--ink);
+}
+
+/* Featured case-study artifacts */
+.case-artifact {
+  min-width: 0;
+  max-width: 100%;
+  margin: 2rem 0 2.5rem;
+  padding: 1rem;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.case-artifact img {
+  display: block;
+  width: 100%;
+  max-width: 800px;
+  height: auto;
+  margin-inline: auto;
+}
+
+/* Wider preview for detailed case-study artifacts */
+.case-artifact--wide img {
+  max-width: 100%;
+}
+
+.case-artifact figcaption {
+  width: 100%;
+  max-width: none;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.case-artifact figcaption a {
+  display: block;
+  width: fit-content;
+  margin-top: 0.5rem;
+  font-weight: 600;
 }
 
 /* Research-to-planning steps */
@@ -752,6 +789,15 @@ blockquote {
 .case-releases dd {
   margin: 0;
   color: var(--ink);
+}
+
+/* User story statement */
+.case-user-story {
+  margin: 1.5rem 0 2rem;
+}
+
+.case-user-story p {
+  margin: 0 0 0.5rem;
 }
 
 /* --- Article-specific links --- */
@@ -838,6 +884,16 @@ blockquote {
   margin: 0;
   color: var(--ink);
   line-height: 1.65;
+}
+
+/* Skills highlighted on case-study cards */
+.card .card-skills {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 /* --- Collection card accessibility --- */

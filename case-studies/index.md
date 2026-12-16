@@ -6,9 +6,14 @@ permalink: /case-studies/
 
 # Case Studies
 
-A collection of practical experiences from working in software development, exploring user research, product discovery, agile delivery, developer experience and data-informed decisions.
+I'm a Technical Business Analyst who enjoys connecting user needs,
+technical challenges and product decisions.
 
-Each case study describes the challenges, my contributions and what I learned along the way.
+These case studies show how I've used user research, data analysis
+and collaboration to help platform teams make better decisions.
+
+Each case study highlights my contribution, the outcomes and
+supporting examples of my work.
 
 <div class="cards">
   {% assign cases = site.case_studies | sort: "order" %}
