@@ -924,23 +924,19 @@ blockquote {
 
 /* --- Expandable disclosures --- */
 
-/* Expandable case-study sections */
 .case-disclosure {
   min-width: 0;
-  margin: 1rem 0 2rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  margin: 1.5rem 0 2rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   overflow-wrap: anywhere;
 }
 
-/* Native disclosure control */
 .case-disclosure > summary {
-  padding: 1rem 1.25rem;
-  background: var(--wash);
+  padding: 1rem 0;
   color: var(--accent);
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  border-radius: 8px;
 }
 
 /* Keyboard focus */
@@ -951,19 +947,15 @@ blockquote {
   outline-offset: 2px;
 }
 
-/* Space around expanded content */
-.case-disclosure[open] {
-  padding-bottom: 1.25rem;
-}
-
+/* Space between summary and expanded content */
 .case-disclosure[open] > summary {
   margin-bottom: 1.25rem;
 }
 
 /* Expanded content spacing */
 .case-disclosure > :not(summary) {
-  margin-left: 1.25rem;
-  margin-right: 1.25rem;
+  margin-left: 0;
+  margin-right: 0;
 }
 
 /* --- Buttons and article navigation --- */

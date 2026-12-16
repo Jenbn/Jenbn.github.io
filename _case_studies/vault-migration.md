@@ -114,7 +114,7 @@ workflows, pain points and what users valued.
 </figure>
 
 <details class="case-disclosure" markdown="1">
-<summary>Explore detailed research findings</summary>
+<summary>Detailed research findings</summary>
 
 ### Different Users, Different Needs
 
@@ -280,7 +280,7 @@ Technical investigations were tracked separately as spikes.
   </dl>
 
 <details class="case-disclosure" markdown="1">
-<summary>Explore technical responsibilities and automation</summary>
+<summary>Technical responsibilities and automation</summary>
 
 The proposed responsibility model separated secret
 provisioning from secret-value management.
