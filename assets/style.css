@@ -274,7 +274,7 @@ p {
 }
 
 /* Article content follows the available reading column */
-.article-body > p,
+.article-body p,
 .article-body > ul:not(#markdown-toc),
 .article-body > ol:not(#markdown-toc),
 .article-body > blockquote,
