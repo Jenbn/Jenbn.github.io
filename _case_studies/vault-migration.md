@@ -69,13 +69,12 @@ before planning its replacement.
 
 ## User Research & Findings
 
-I worked with one of the Platform Owner to identify stakeholders
-and prepare interview questions. I led **12 individual
-interviews and one Platform Team group interview**,
-with a UX designer documenting the sessions.
+I worked with one of the Platform Owners to identify stakeholders
+and prepare interview questions. I facilitated the interviews,
+while a UX designer documented the sessions.
 
-The UX designer led the initial synthesis, which
-we reviewed together to validate the findings.
+The UX designer led the initial research synthesis,
+which we reviewed together.
 
 ### Example Interview Questions
 
@@ -117,8 +116,6 @@ workflows, pain points and what users valued.
 <summary>Detailed research findings</summary>
 
 ### Different Users, Different Needs
-
-The research revealed distinct usage patterns across the seven stakeholder groups:
 
   <p class="table-scroll-hint" id="vault-users-hint" hidden>
     ↔ Scroll horizontally to view all columns.
@@ -229,7 +226,7 @@ These findings informed migration planning but were not automatically approved i
 ## Story Mapping & Release Planning
 
 I prepared the initial story map and facilitated a
-collaborative Mural workshop with the Team.
+collaborative Mural workshop with the Platform Team.
 Together, we refined user activities, identified
 technical dependencies and discussed release priorities.
 
@@ -424,27 +421,28 @@ while authorised users would maintain values.
   </p>
 </section>
 
-## Reflections & Measuring Success
+## Reflections & Success Measures
 
 I left the project before adoption began, so I cannot
-confirm which capabilities were implemented or how
-successful the migration was.
+confirm the migration's implementation or adoption results.
 
 ### How I Would Measure Success
 
-To evaluate the migration, I would track:
+Beyond completing the technical migration, I would evaluate:
 
-* Team adoption and onboarding progress.
-* Automated workflow reliability.
-* Support requests and documentation gaps.
-* Developer feedback on usability and self-service.
-* Readiness to retire Vault.
+* **Adoption:** Teams successfully onboarded to AWS Secrets Manager.
+* **Reliability:** Errors and failures in automated workflows.
+* **Support:** Recurring tickets and documentation gaps.
+* **Developer experience:** Feedback on usability and self-service.
+* **Migration readiness:** Progress towards retiring Vault.
 
 [Explore proposed migration success metrics](https://github.com/Jenbn/technical-ba-platform-portfolio/tree/main/02-vault-to-aws-sm-migration/migration-evaluation)
 
 ### Key Takeaway
 
-Technical migrations affect real users. This project
-reinforced the value of involving users early and combining
-their feedback with technical expertise when defining
-scope and priorities.
+This experience reinforced that platform users have
+different needs, even when they rely on the same service.
+
+As a BA, my role was to bring those perspectives
+together, challenge assumptions and help the team
+make informed decisions about migration priorities.

@@ -277,8 +277,7 @@ p {
 .article-body p,
 .article-body > ul:not(#markdown-toc),
 .article-body > ol:not(#markdown-toc),
-.article-body > blockquote,
-.article-body .case-steps {
+.article-body > blockquote {
   max-width: none;
 }
 
@@ -626,7 +625,7 @@ p {
 
 /* List spacing and indentation */
 .article-body > ul:not(#markdown-toc),
-.article-body > ol:not(#markdown-toc, .case-steps) {
+.article-body > ol:not(#markdown-toc) {
   padding-left: 1.25rem;
   margin-top: 0.75rem;
   margin-bottom: 1.5rem;
@@ -634,7 +633,7 @@ p {
 
 /* Space between list items */
 .article-body > ul:not(#markdown-toc) li + li,
-.article-body > ol:not(#markdown-toc, .case-steps) li + li {
+.article-body > ol:not(#markdown-toc) li + li {
   margin-top: 0.4rem;
 }
 /* --- Blockquotes --- */
@@ -740,33 +739,6 @@ blockquote {
   background: var(--wash);
   border: 1px solid var(--line);
   border-radius: 10px;
-}
-
-/* Research-to-planning steps */
-.case-steps {
-  max-width: 72ch;
-  margin: 1.5rem 0 2rem;
-  padding-left: 1.75rem;
-}
-
-.case-steps li {
-  padding-left: 0.5rem;
-}
-
-.case-steps li + li {
-  margin-top: 1rem;
-}
-
-.case-steps li::marker {
-  color: var(--accent);
-  font-weight: 700;
-}
-
-/* Story-mapping process */
-.case-process li {
-  padding: 1rem 1.25rem;
-  background: var(--wash);
-  border-radius: 6px;
 }
 
 /* Planned release strategy */
