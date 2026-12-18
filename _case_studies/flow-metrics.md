@@ -75,121 +75,40 @@ Rather than treating the metrics as performance targets,
 I used them to investigate bottlenecks and support
 discussions with the Product Owner, Tech Lead and team.
 
-### Improving Sprint Planning
 
-**Metrics:** Throughput and sprint delivery
-
-Our team regularly carried unfinished work into the next
-sprint. Story-point estimates alone didn't capture the
-impact of waiting times, reviews and external dependencies.
-
-I created eazyBI views of historical throughput and
-sprint delivery across previous Program Increments (PIs).
-I shared these patterns with the Product Owner to support
-more realistic planning conversations.
-
-I also facilitated knowledge sharing about the limitations
-of story-point forecasting, drawing on
-[*When Will It Be Done?*](https://leanpub.com/whenwillitbedone)
-by Daniel S. Vacanti. Together with the Tech Lead, I
-developed a Fibonacci reference table with explanations
-and example stories to support relative estimation.
-
-**What changed:** The team began considering historical
-delivery alongside other planning inputs. Observed
-spillover decreased from approximately five to two
-work items per sprint.
-
-### Reducing Waiting Time
-
-**Metric:** Time in status
-
-Time-in-status data revealed queues around desk-checks
-and sign-off, where work items often waited for reviews
-or feedback.
-
-I discussed these bottlenecks with the PO,
-TL and team, suggested a first-in, first-out
-(FIFO) approach with exceptions for urgent work, and
-encouraged accurate Jira status updates.
-
-**What changed:** The team introduced dedicated
-desk-check and sign-off slots twice a week, alongside
-clearer queue-management practices.
-
-We didn't separately measure the resulting reduction
-in waiting time.
-
-### Shortening Feedback Loops
-
-**Metric:** Cycle time
-
-Some work items remained open for extended periods
-while awaiting validation from stream-aligned teams.
-One example involved a Java 11-to-17 transition
-across testing and production environments.
-
-I investigated cycle-time outliers with the Product
-Owner and helped the team agree on separating testing
-and production changes into smaller work items.
-I also supported time-boxed technical spikes.
-
-**What changed:** The team agreed on a feedback
-window of typically one or two working days, with
-later issues handled through support tickets rather
-than keeping the original work item open indefinitely.
-
-This was a workflow agreement, not a guarantee
-that later issues could not arise.
-
-<details class="case-disclosure" markdown="1">
-  <summary>Flow metrics reference</summary>
-
-  <p class="table-scroll-hint" id="flow-metrics-hint" hidden>
-    ↔ Scroll horizontally to view all columns.
-  </p>
-
-  <div class="table-scroll"
-      role="region"
-      aria-label="Flow metrics overview"
-      aria-describedby="flow-metrics-hint">
-
-    <table>
-      <caption>How each flow metric informed our delivery and planning discussions</caption>
-
-      <thead>
-        <tr>
-          <th scope="col">Metric</th>
-          <th scope="col">What it tells us</th>
-          <th scope="col">How I used it</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        <tr>
-          <th scope="row">Sprint delivery &amp; spillovers</th>
-          <td>How planned, completed and changed scope compare; how often work carries into another sprint.</td>
-          <td>Spotted a pattern of overcommitment and supported more realistic planning.</td>
-        </tr>
-        <tr>
-          <th scope="row">Throughput</th>
-          <td>Number of work items completed in a given period, irrespective of story points.</td>
-          <td>Used previous sprints and PIs as a historical reference for future planning.</td>
-        </tr>
-        <tr>
-          <th scope="row">Time in status</th>
-          <td>Where items spend time, including waiting and handoffs.</td>
-          <td>Identified queues around desk-checks and sign-off.</td>
-        </tr>
-        <tr>
-          <th scope="row">Cycle time</th>
-          <td>How long work takes from a defined starting status until completion.</td>
-          <td>Investigated outliers and recurring external dependencies.</td>
-        </tr>
-      </tbody>
-    </table>
+<dl class="flow-metrics-grid">
+  <div>
+    <dt>
+      <span aria-hidden="true">📊</span>
+      Sprint Delivery
+    </dt>
+    <dd>Spotted recurring spillover and overcommitment.</dd>
   </div>
-</details>
+
+  <div>
+    <dt>
+      <span aria-hidden="true">📈</span>
+      Throughput
+    </dt>
+    <dd>Used historical delivery to inform sprint planning.</dd>
+  </div>
+
+  <div>
+    <dt>
+      <span aria-hidden="true">⏳</span>
+      Time in Status
+    </dt>
+    <dd>Identified queues around reviews and sign-off.</dd>
+  </div>
+
+  <div>
+    <dt>
+      <span aria-hidden="true">⏱️</span>
+      Cycle Time
+    </dt>
+    <dd>Investigated outliers and external dependencies.</dd>
+  </div>
+</dl>
 
 ## Monte Carlo Forecasting — Independent Exercise
 
@@ -236,9 +155,11 @@ rather than presenting one delivery estimate.
 **Question:** How many sprints might be needed to
 complete a backlog of 60 items?
 
-In the saved simulation, completion by the end of
-**Sprint 7 had an 85.1% simulated probability**,
+In the recorded example, completing the backlog by
+Sprint 7 had an **85.1% simulated probability**,
 compared with **99.9% by Sprint 8**.
+
+These figures may change when the simulation is recalculated.
 
 This illustrates how a PO could compare an earlier
 target with a more conservative delivery window.
@@ -378,16 +299,11 @@ My synthetic workbook contains **four PIs of six two-week sprints**. Sprints **1
 
 ### Supporting Analysis
 
-To explore forecasting beyond my professional experience,
-I created a workbook using synthetic data for a fictional
-platform team, Team Aqueduct.
+The workbook contains the synthetic dataset, flow-metric
+calculations, visualisations and Monte Carlo simulations.
 
-The workbook includes flow-metric calculations, charts
-and Monte Carlo simulations. It does not contain data
-from my former employer.
-
-* [Explore the flow metrics and Monte Carlo simulations in Google Sheets](https://docs.google.com/spreadsheets/d/1PH6bDGx60KW_-77tscZUf3xKOBAM4CkPxAl1xB3I/edit?usp=sharing) — Interactive calculations and charts.
-* [Download the synthetic flow-metrics workbook in Excel format](https://github.com/Jenbn/technical-ba-platform-portfolio/blob/main/03-flow-metrics-forecasting/data/team_aqueduct_metrics.xlsx) — Dataset, calculations and saved results.
+* [Explore the analysis in Google Sheets](https://docs.google.com/spreadsheets/d/1PH6bDGx60KW_-77tscZUf3W54xKOBAM4CkPxAl1xB3I/edit?usp=sharing)
+* [View the Excel workbook on GitHub](https://github.com/Jenbn/technical-ba-platform-portfolio/blob/main/03-flow-metrics-forecasting/data/team_aqueduct_metrics.xlsx)
 
 ### AI Use & Limitations
 
@@ -415,20 +331,12 @@ For more detail, see the
 
 ## Reflections & Lessons Learned
 
-This experience reinforced that metrics are most useful
-when they help teams understand problems and make
-better decisions.
+What I found most interesting was how much the numbers could tell us once we started asking the right questions.
 
-Analysing throughput, waiting times and cycle-time
-outliers helped me bring evidence into planning
-conversations, challenge assumptions and work with
-the team on practical improvements.
+A work item taking longer than expected didn't necessarily mean the work was difficult. Sometimes it was simply waiting for a review, feedback or another team. Looking at the data helped me understand those situations better and have more useful conversations with the team.
 
-The reduction in sprint spillover was encouraging,
-but it was a team outcome rather than evidence
-that any single intervention caused the improvement.
+Seeing sprint spillover decrease was encouraging, although I know that wasn't the result of one change or one person's work.
 
-My independent Monte Carlo exercise added another
-perspective: forecasting is not about predicting an
-exact delivery date, but about making uncertainty
-visible and supporting informed trade-offs.
+Exploring Monte Carlo forecasting afterwards made me curious about another side of planning: how to be more open about uncertainty instead of treating estimates as promises.
+
+**My biggest takeaway?** I don't need metrics to tell the team what to do. I want to use them to ask better questions and help us figure out what to improve together.

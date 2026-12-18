@@ -657,8 +657,8 @@ blockquote {
 .case-fact {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.5rem;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem;
   background: var(--wash);
   border-radius: 6px;
 }
@@ -671,7 +671,7 @@ blockquote {
 .case-fact dd {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 700;
   line-height: 1.2;
 }
@@ -679,14 +679,14 @@ blockquote {
 /* Challenge, contribution and result */
 .case-overview {
   display: grid;
-  gap: 1.25rem;
-  margin: 2rem 0;
-  padding-left: 1.5rem;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding-left: 1.25rem;
   border-left: 4px solid var(--accent);
 }
 
 .case-overview dt {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.25rem;
   color: var(--accent);
   font-weight: 700;
 }
@@ -774,6 +774,38 @@ blockquote {
 
 .case-user-story p {
   margin: 0 0 0.5rem;
+}
+
+/* Flow metrics overview */
+.flow-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.flow-metrics-grid > div {
+  padding: 1.25rem;
+  background: var(--wash);
+  border-radius: 6px;
+}
+
+.flow-metrics-grid dt {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.flow-metrics-grid dt span {
+  font-size: 1.4rem;
+}
+
+.flow-metrics-grid dd {
+  margin: 0;
+  color: var(--ink);
 }
 
 /* --- Article-specific links --- */
@@ -1121,6 +1153,11 @@ td {
 @media (max-width: 680px) {
   /* Collection cards */
   .cards {
+    grid-template-columns: 1fr;
+  }
+
+  /* Flow metrics cards */
+  .flow-metrics-grid {
     grid-template-columns: 1fr;
   }
 
