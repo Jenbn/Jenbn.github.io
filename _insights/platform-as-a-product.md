@@ -26,9 +26,14 @@ permalink: /ideas-and-insights/platform-as-a-product/
 
 ## From Reactive Support to Product Thinking
 
-Before joining the Platform Team as a Business Analyst, I'd worked as a Quality Analyst in a stream-aligned team within the same project. I'd also spent some time shadowing the Platform Team during my onboarding.
+Before joining the Platform Team as a Business Analyst,
+I'd worked as a Quality Analyst in a stream-aligned
+team within the same project. I'd also spent some
+time shadowing the Platform Team during my onboarding.
 
-Back then, I understood the team mainly through its support work. Developers raised issues, and the platform engineers helped resolve them. I knew the team provided shared infrastructure and technical capabilities, but I hadn't really thought about what a platform roadmap could look like.
+I knew the team provided shared infrastructure and
+technical capabilities, but I hadn't really thought
+about what a platform roadmap could look like.
 
 That changed when I joined the team.
 
@@ -62,7 +67,9 @@ Our platform offered workflows that allowed developers to perform activities suc
 
 But we still received support requests for activities that could already be completed through existing workflows. Sometimes, the problem wasn't a missing feature. People simply didn't know what was available or where to find the instructions.
 
-I helped address this by reorganising Confluence documentation, separating internal procedures from user-facing guidance and updating FAQs to make information easier to find. I also co-facilitated a project-wide technical huddle where we explained what colleagues could check before opening a support ticket, including FAQs, the shared responsibility model and good practices for requesting support.
+I helped address this by reorganising Confluence documentation, separating internal procedures from user-facing guidance and updating FAQs to make information easier to find.
+
+I also co-facilitated a project-wide technical huddle where we explained what colleagues could check before opening a support ticket, including FAQs, the shared responsibility model and good practices for requesting support.
 
 It taught me that developer experience isn't only about technology and automation. Documentation, discoverability, communication and clear processes matter just as much. **After all, a capability isn't truly self-service if people don't know it exists or can't figure out how to use it.**
 
@@ -74,7 +81,7 @@ Sometimes, a team might need something outside the platform's standard offerings
 
 I also saw how important clear responsibilities were. We regularly received support requests for issues that belonged to stream-aligned teams, particularly their own CI/CD pipelines. Often, the challenge wasn't technical. People simply weren't sure what the Platform Team was responsible for and what they could manage independently.
 
-This made me realise that **clear boundaries aren't about refusing to help. They're about giving teams the tools, guidance and freedom to take ownership of their work.**
+This made me realise that clear boundaries aren't about refusing to help. They're about giving teams the tools, guidance and freedom to take ownership of their work.
 
 I found a similar perspective in [Gregor Hohpe's *Platform Strategy*](https://architectelevator.com/book/platformstrategy/), which explores the balance between standardisation and flexibility.
 

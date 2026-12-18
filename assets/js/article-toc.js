@@ -24,8 +24,16 @@ document.addEventListener("DOMContentLoaded", () => {
     .filter(Boolean);
   
   // Open the disclosure belonging to a selected TOC section.
-  sections.forEach(({ link, heading }) => {
+  let selectedByClick = null;
+
+  // Handle navigation to a selected section.
+  sections.forEach((section) => {
+    const { link, heading } = section;
+
     link.addEventListener("click", () => {
+      selectedByClick = section;
+      setActiveSection(section);
+
       const disclosure = heading.nextElementSibling;
 
       if (disclosure?.matches("details.case-disclosure")) {
@@ -33,6 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
 
   // Highlight exactly one TOC link.
   function setActiveSection(current) {
@@ -70,12 +79,10 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Determine the current section from scroll position.
-  
   function sectionFromScroll() {
     const readingPosition = window.innerHeight * 0.25;
     let current = sections[0] ?? null;
 
-    // At the document bottom, select the final section.
     const atBottom =
       window.scrollY + window.innerHeight >=
       document.documentElement.scrollHeight - 2;
@@ -97,6 +104,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return current;
   }
 
+
   function updateActiveSection() {
     if (!desktop.matches) {
       setActiveSection(null);
@@ -104,6 +112,13 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const focused = document.activeElement;
+
+    // Keep the clicked section highlighted until the user
+    // starts navigating through the page manually.
+    if (selectedByClick) {
+      setActiveSection(selectedByClick);
+      return;
+    }
 
     // Keyboard focus takes priority over scroll position.
     if (focused?.matches(":focus-visible")) {
@@ -166,9 +181,46 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("resize", scheduleActiveUpdate);
 
+
+// Resume automatic section tracking after manual navigation.
+function resumeScrollTracking() {
+  selectedByClick = null;
+  scheduleActiveUpdate();
+}
+
+  window.addEventListener("wheel", resumeScrollTracking, {
+    passive: true
+  });
+
+  window.addEventListener("touchstart", resumeScrollTracking, {
+    passive: true
+  });
+
+  window.addEventListener("pointerdown", (event) => {
+    if (!toc.contains(event.target)) {
+      resumeScrollTracking();
+    }
+  });
+
+  window.addEventListener("keydown", (event) => {
+    const scrollKeys = [
+      "ArrowUp",
+      "ArrowDown",
+      "PageUp",
+      "PageDown",
+      "Home",
+      "End",
+      " "
+    ];
+
+    if (scrollKeys.includes(event.key)) {
+      resumeScrollTracking();
+    }
+  });
+
   desktop.addEventListener("change", updateTocPosition);
 
   document.documentElement.classList.add("toc-enhanced");
 
-  updateTocPosition();
-});
+    updateTocPosition();
+  });
