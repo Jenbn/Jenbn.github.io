@@ -280,9 +280,7 @@ Technical investigations were tracked separately as spikes.
 <summary>Technical responsibilities and automation</summary>
 
 The proposed responsibility model separated secret
-provisioning from secret-value management.
-
-CI/CD workflows would manage secret structures,
+provisioning from secret-value management. CI/CD workflows would manage secret structures,
 while authorised users would maintain values.
 
   <p class="table-scroll-hint" id="secrets-management-responsibilities-hint" hidden>
@@ -327,9 +325,7 @@ while authorised users would maintain values.
       </tbody>
     </table>
   </div>
-
-*These were proposed responsibilities, not confirmation that the workflows were implemented.*
-
+  
 </details>
 
 ## Example: User Story & Acceptance Criteria

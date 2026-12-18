@@ -733,6 +733,11 @@ blockquote {
   font-weight: 600;
 }
 
+/* Monte Carlo chart captions */
+.monte-carlo-figure figcaption {
+  text-align: center;
+}
+
 /* Card presentation for featured requirements */
 .case-artifact--card {
   padding: 1.5rem;
@@ -806,6 +811,21 @@ blockquote {
 .flow-metrics-grid dd {
   margin: 0;
   color: var(--ink);
+}
+
+/* Delivery improvement examples */
+.delivery-improvements {
+  margin: 2rem 0;
+}
+
+.delivery-improvements h3 {
+  margin: 2rem 0 0.75rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--accent);
+}
+
+.delivery-improvements p {
+  margin: 0 0 0.75rem;
 }
 
 /* --- Article-specific links --- */
