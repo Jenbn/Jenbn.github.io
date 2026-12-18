@@ -16,20 +16,18 @@ order: 3
 * Table of contents
 {:toc}
 
-Our Platform Team provided services that development
-teams relied on every day, from CI/CD and cloud
-infrastructure to access management and support.
+Our Platform Team provided services that developers
+relied on every day, from CI/CD and cloud infrastructure
+to access management and support.
 
-But how could we tell whether those services were
-actually making developers' work easier?
-
-I started looking beyond delivery metrics, using
-support requests, self-service usage and conversations
-with developers to better understand their experience.
+I wanted to understand what happened after we delivered
+those services. Did developers know what was available?
+Could they use it independently? And where were they
+still struggling?
 
 <dl class="case-facts">
   <div class="case-fact">
-    <dt>Temporary DB access requests / month</dt>
+    <dt>Temporary DB access requests in one go-live month</dt>
     <dd>~400</dd>
   </div>
   <div class="case-fact">
@@ -79,7 +77,7 @@ experienced our platform.
 
 <div class="delivery-improvements" markdown="1">
 
-### Support Tickets — Identifying Recurring Friction
+### Support Tickets
 
 Some support requests suggested that developers didn't
 know about existing self-service capabilities or weren't
@@ -96,7 +94,7 @@ responsibilities and support channels.
 easier to find. I observed changes in support behaviour,
 but didn't establish a measured reduction in tickets.
 
-### Self-Service Usage — Understanding Demand
+### Self-Service Usage
 
 Our Platform Team had previously handled temporary
 production database access manually. I reviewed an
@@ -109,7 +107,7 @@ production go-live period.
 However, usage alone couldn't tell us how much time
 the capability saved or whether developers were satisfied.
 
-### Developer Feedback — Looking Beyond Usage
+### Developer Feedback
 
 To understand the experience behind the usage numbers,
 I interviewed frequent users about usability,
@@ -137,8 +135,6 @@ to reconsider if more demand emerged.
 Usage and feedback weren't the only things that mattered.
 Reliable services and clear onboarding also made a
 difference to the developer experience.
-
-<div class="delivery-improvements" markdown="1">
 
 ### Maintaining Service Reliability
 
@@ -180,14 +176,13 @@ improvements.
 It reminded me that **before measuring something,
 we need to trust the data behind it.**
 
-</div>
-
 ## Reflections & Lessons Learned
 
 One thing I really enjoyed about working in a Platform Team was getting to understand the people using our services. It was easy to focus on what we had delivered, but I became more curious about what happened afterwards. Did developers know a feature existed? Could they use it without asking for help? And was it actually solving their problem?
 
 Looking at support tickets and usage data gave me part of the picture, but talking to developers often revealed things the numbers couldn't. The discussion about extending the database-access capability was a good example. A request could be perfectly valid for one person without necessarily being something we needed to build for everyone.
 
-I couldn't measure a direct improvement in developer satisfaction or productivity, but I could see how these conversations helped us improve documentation, clarify responsibilities and make decisions about what to prioritise.
+I couldn't measure a direct improvement in developer satisfaction or productivity, but the findings helped us improve documentation, clarify responsibilities
+and make decisions about what to prioritise.
 
 This experience made me even more interested in **Platform as a Product**. Developers are users too, and I enjoy finding out what makes their work easier, where they struggle and how we can improve their experience together.
