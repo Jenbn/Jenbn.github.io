@@ -11,11 +11,11 @@ permalink: /ideas-and-insights/platform-as-a-product/
 # Your Developers Are Users Too: What I Learned as a BA in a Platform Team
 
 <p class="article-intro">
-  I used to think of platform teams mainly as the people
-  you contacted when something went wrong. Working as a BA
-  in one changed my perspective: I began to see the developers
-  using our platform as users whose needs deserved just as
-  much attention as those of any other product.
+  Before joining a Platform Team, I mostly saw it as
+  the place developers went when something wasn't
+  working. Becoming its Business Analyst changed
+  how I looked at our work — and at the developers
+  who relied on our services every day.
 </p>
 
 ## On this page
@@ -26,92 +26,78 @@ permalink: /ideas-and-insights/platform-as-a-product/
 
 ## From Reactive Support to Product Thinking
 
-Before becoming a Business Analyst in the Platform Team, I'd worked as a Quality Analyst in a stream-aligned team within the same project. I'd also spent some time shadowing the Platform Team during my onboarding.
+Before joining the Platform Team as a Business Analyst, I'd worked as a Quality Analyst in a stream-aligned team within the same project. I'd also spent some time shadowing the Platform Team during my onboarding.
 
-Back then, my understanding of their work was mostly reactive. Teams raised issues in the support channel, and the Platform Team helped resolve them. I knew they provided shared infrastructure and technical capabilities, but I couldn't quite imagine what a platform roadmap would look like.
+Back then, I understood the team mainly through its support work. Developers raised issues, and the platform engineers helped resolve them. I knew the team provided shared infrastructure and technical capabilities, but I hadn't really thought about what a platform roadmap could look like.
 
-That changed when I joined the team as a BA.
+That changed when I joined the team.
 
-My Delivery Lead and Product Owner had a strong product mindset, which influenced how I started looking at our platform. Through conversations with them and reading resources such as [*Team Topologies*](https://teamtopologies.com/book), [Gregor Hohpe's *Platform Strategy*](https://architectelevator.com/book/platformstrategy/) and [Teresa Torres Product Talk blog](https://www.producttalk.org/), I began to see our work differently.
+Our Delivery Lead and Product Owner had a strong product mindset, and I learned a lot from working with them. I also started exploring resources such as [*Team Topologies*](https://teamtopologies.com/book), [Gregor Hohpe's *Platform Strategy*](https://architectelevator.com/book/platformstrategy/) and [Teresa Torres's Product Talk](https://www.producttalk.org/).
 
-A platform team could do more than respond to requests. It could have a roadmap, investigate user needs and proactively improve the capabilities that other teams depended on.
+I began to understand that a platform team could do much more than react to support requests. It could have a roadmap, explore user needs and proactively improve services that other teams depended on.
 
-**That was my biggest shift: seeing the platform not just as infrastructure, but as a product with users whose needs deserved to be understood.**
+**My biggest shift was realising that the platform wasn't just infrastructure. It was also a product, with users whose needs deserved to be understood.**
 
 ## Understanding Developers as Users
 
 One of the things I appreciated most about working in an internal platform team was how close we were to our users.
 
 <blockquote class="article-pullquote">
-  <p>"Our users were just a click away".</p>
+  <p>Our users were just a click away.</p>
 </blockquote>
 
 I could open a colleague's calendar and arrange a conversation about how they worked, what frustrated them or what could make their daily tasks easier.
 
-For initiatives such as the migration from HashiCorp Vault to AWS Secrets Manager, I interviewed different stakeholder groups to understand their workflows, pain points and expectations.
+For the migration from HashiCorp Vault to AWS Secrets Manager, I interviewed different stakeholder groups to understand their workflows, pain points and expectations. I also spoke with frequent users of our temporary production database-access capability after its release to learn about their experiences.
 
-I also interviewed frequent users of our temporary production database-access capability after its release to better understand their experience.
+But not every conversation needed to be a formal interview. During PI Planning and other team events, I often asked colleagues about their experience with our services. I also encouraged feedback through Slack and paid attention to recurring support questions.
 
-But discovery didn't always require formal interviews. During PI Planning and other team events, I asked colleagues about their experiences with our services. I also encouraged feedback through Slack and reminded teammates to pay attention to recurring questions and frustrations.
-
-User discovery didn't have to happen only through scheduled interviews. Everyday conversations, recurring support questions and spontaneous feedback could be just as valuable.
-
-This connected with what I was learning from [Teresa Torres's work on continuous discovery](https://www.producttalk.org/glossary-discovery-continuous-discovery/): making conversations with users a regular part of product development.
+This was something I connected with in [Teresa Torres's work on continuous discovery](https://www.producttalk.org/glossary-discovery-continuous-discovery/): **understanding users doesn't have to be a one-off activity. It can become part of how a team works every day.**
 
 ## Self-Service Is More Than Automation
 
-Before joining the Platform Team, I hadn't fully appreciated the value of self-service in software delivery.
+Before joining the Platform Team, I hadn't fully appreciated how much difference self-service could make to development teams.
 
-Our platform provided workflows that allowed development teams to perform activities such as provisioning databases without raising a support ticket and waiting for someone else to complete the request. That meant fewer handovers and less dependency on the Platform Team for routine tasks.
+Our platform offered workflows that allowed developers to perform activities such as provisioning databases without raising a support ticket and waiting for someone else to complete the request. This reduced the need for manual handovers and gave teams more independence.
 
-We sometimes received support requests for activities that could already be completed through existing workflows. To help address this, I reorganised Confluence documentation, separated internal procedures from user-facing guidance, updated FAQs and made frequently needed information easier to find.
+But we still received support requests for activities that could already be completed through existing workflows. Sometimes, the problem wasn't a missing feature. People simply didn't know what was available or where to find the instructions.
 
-For me, developer experience goes beyond technology and automation. Documentation, discoverability and clear processes are just as important. After all, **a capability isn't truly self-service if people don't know it exists or can't figure out how to use it**.
+I helped address this by reorganising Confluence documentation, separating internal procedures from user-facing guidance and updating FAQs to make information easier to find. I also co-facilitated a project-wide technical huddle where we explained what colleagues could check before opening a support ticket, including FAQs, the shared responsibility model and good practices for requesting support.
 
-## Why a Platform Shouldn't Support Everything
+It taught me that developer experience isn't only about technology and automation. Documentation, discoverability, communication and clear processes matter just as much. **After all, a capability isn't truly self-service if people don't know it exists or can't figure out how to use it.**
 
-Helping developers doesn't mean taking ownership of every technology or solution they request.
+## Balancing Support and Autonomy
 
-At first, this seemed counterintuitive to me. If our goal was to help teams, shouldn't we provide what they needed?
+At first, I thought that if our goal was to help development teams, we should try to provide whatever they needed. But I gradually understood that supporting teams doesn't mean taking ownership of every technology or solution they request.
 
-But there's a difference between meeting a need and implementing every requested solution.
+Sometimes, a team might need something outside the platform's standard offerings. Rather than adopting and maintaining another technology, the Platform Team could provide the foundations, such as access to AWS capabilities or a supported base image that developers could extend themselves.
 
-For example, one team might need a technology that isn't part of the platform's standard offerings. Rather than automatically adopting and maintaining it, the Platform Team could provide the necessary foundations, such as access to AWS capabilities or a supported base image that teams could extend.
+I also saw how important clear responsibilities were. We regularly received support requests for issues that belonged to stream-aligned teams, particularly their own CI/CD pipelines. Often, the challenge wasn't technical. People simply weren't sure what the Platform Team was responsible for and what they could manage independently.
 
-This balance between standardisation and flexibility is also explored in [Gregor Hohpe's *Platform Strategy*](https://architectelevator.com/book/platformstrategy/).
+This made me realise that **clear boundaries aren't about refusing to help. They're about giving teams the tools, guidance and freedom to take ownership of their work.**
 
-### Making Responsibilities Clear
-
-We regularly received questions and support requests about issues that belonged to stream-aligned teams, particularly their own CI/CD pipelines.
-
-Often, the challenge wasn't technical. People simply weren't aware of the shared responsibility model or didn't know where to find the relevant guidance. I helped improve the visibility of that model through documentation, FAQs and conversations with colleagues.
-
-I began to see that **clear responsibilities aren't just about defining boundaries. They're also about enabling autonomy.**
-
-When teams know what they can manage themselves, what the platform provides and when to ask for help, they can make decisions more independently.
+I found a similar perspective in [Gregor Hohpe's *Platform Strategy*](https://architectelevator.com/book/platformstrategy/), which explores the balance between standardisation and flexibility.
 
 ## The Challenge of Working Across Teams
 
-Our platform supported 14 stream-aligned teams, each with its own priorities, deadlines and dependencies.
+Our Platform Team supported 14 stream-aligned teams, each with its own priorities, deadlines and dependencies.
 
-I hadn't fully appreciated how difficult it could be to introduce a change affecting so many different teams.
+One thing I hadn't fully appreciated was how challenging it could be to introduce a change that affected so many teams.
 
-Retiring a technology, for example, wasn't simply a matter of deciding to stop supporting it. We first needed to understand who was using it, what they depended on and what would be required to move to an alternative. That involved communication, coordination and conversations with teams that were also busy delivering their own products.
+Retiring a technology, for example, wasn't simply a matter of deciding to stop supporting it. We first needed to understand who was using it, what they depended on and what it would take to move to an alternative.
 
-Even when the technical solution was clear, helping everyone prepare for a change could be the more challenging part.
+That meant coordinating with teams that were also busy delivering their own products. Even when the technical solution was clear, helping everyone prepare for the change could be the harder part.
 
-This also changed how I viewed our backlog. Our priorities couldn't exist in isolation; they had to account for the needs and capacity of the teams depending on our services.
+It also changed how I thought about our backlog. Our priorities couldn't exist in isolation. We had to consider the needs, dependencies and capacity of the teams relying on our platform.
 
-I explore an example of this in my [case study on researching user needs for a secrets-management migration]({{ '/case-studies/vault-migration/' | relative_url }}).
+I explored some of these challenges in my [case study on researching user needs for a secrets-management migration]({{ '/case-studies/vault-migration/' | relative_url }}).
 
 ## Why Platform Teams Still Interest Me
 
-Working in a platform team changed how I think about building products and supporting the people who use them.
+Working in a Platform Team changed how I think about building products and supporting the people who use them.
 
-What I find most rewarding is the opportunity to make other people's work easier.
+What I enjoyed most was the combination of technical complexity and human challenges. I could learn about the technology behind our services while also talking to people, understanding their problems and helping the team decide what to improve.
 
-I enjoy the combination of technical complexity and human challenges: understanding needs, questioning assumptions, connecting different perspectives and helping teams make thoughtful decisions.
-
-For me, that's what makes the idea of Platform as a Product so interesting.
+I like asking questions, connecting different perspectives and finding ways to make other people's work easier. That's what continues to draw me to product thinking, particularly in platform teams.
 
 **Behind every pipeline, workflow or shared service, there are people trying to get something done.**

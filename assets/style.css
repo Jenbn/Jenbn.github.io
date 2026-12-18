@@ -600,16 +600,16 @@ p {
 
 /* Highlighted editorial quotation */
 .article-pullquote {
-  max-width: 65ch;
-  margin: 2.5rem 0;
-  padding: 1.5rem 2rem;
+  max-width: 48ch;
+  margin: 1.75rem 0;
+  padding: 1rem 1.5rem;
   background: var(--wash);
 }
 
 .article-pullquote p {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-size: 1.125rem;
   font-weight: 600;
   font-style: italic;
   line-height: 1.5;
